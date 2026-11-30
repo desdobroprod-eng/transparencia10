@@ -1,11 +1,11 @@
 {
   "entes": {
-    "maranhao_estado": "Estado do Maranhão (Secretaria de Cultura) aparece com R$ 1.718.855.242,82 em gastos de cultura e 414 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
-    "sao_luis": "Prefeitura de São Luís aparece com R$ 194.816.177,42 em gastos de cultura e 638 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
+    "maranhao_estado": "Estado do Maranhão (Secretaria de Cultura) aparece com R$ 1.719.877.048,32 em gastos de cultura e 414 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
+    "sao_luis": "Prefeitura de São Luís aparece com R$ 194.846.937,42 em gastos de cultura e 639 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "raposa": "Prefeitura de Raposa aparece com R$ 7.562.331,43 em gastos de cultura e 23 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "sao_jose_ribamar": "Prefeitura de São José de Ribamar aparece com R$ 0,00 em execução de cultura nos dados públicos (sem contratos individuais publicados no período). Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "paco_lumiar": "Prefeitura de Paço do Lumiar aparece com R$ 71.220,00 em gastos de cultura e 2 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
-    "pinheiro": "pinheiro aparece com R$ 17.689.913,82 em gastos de cultura e 16 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto."
+    "pinheiro": "pinheiro aparece com R$ 17.839.913,82 em gastos de cultura e 17 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto."
   },
   "regras": {
     "NOME_IDENTICO_SERVIDOR": "O nome de um sócio da empresa é igual ao de um servidor público. Coincidência de nome não confirma que é a mesma pessoa — é apenas um ponto a verificar.",
@@ -21,6 +21,8 @@
     "CONTRATO_SEM_LICITACAO": "Contrato por dispensa/inexigibilidade acima do teto — situação que exige justificativa."
   },
   "contratos": {
+    "06307102000130-2-001431/2026": "Contrato de R$ 30.760,00 com LRA Engenharia Ltda. Objeto: Aquisição de 04 (quatro) aparelhos de ar-condicionado tipo inverter, de 36.000 BTUs destinados ao Museu da Gastronomia M…",
+    "06200745000180-2-000071/2026": "Contrato de R$ 150.000,00 com GALICIA PRODUCOES LTDA. Objeto: CONTRATAÇÃO DE SERVIÇOS ARTÍSTICOS DESTINADOS À APRESENTAÇÃO DA ARTISTA “GALICIA CRUZ”, NO DIA 30/06/2026, EM ALUSÃO ÀS …",
     "06200745000180-2-000070/2026": "Contrato de R$ 180.000,00 com GUERRA EVENTOS E PRODUCOES ARTISTICAS LTDA. Objeto: CONTRATAÇÃO DE SERVIÇOS ARTÍSTICOS DESTINADOS À APRESENTAÇÃO DA BANDA “FORRÓ SACODE E TONY GUERRA”, NO DIA 19/06/2026, E…",
     "06307102000130-2-001416/2026": "Contrato de R$ 5.000,00 com S & W PRODUCOES LTDA. Objeto: Serviço de contratação da cantora ANDREIA FRAZÃO, como atração artística de cunho cultural. destinados aos eventos promo…",
     "06307102000130-2-001415/2026": "Contrato de R$ 8.000,00 com GRUPO DE ARTE E CULTURA POPULAR BOI PIRILAMPO. Objeto: Serviço de contratação do BMB PIRILAMPO como atração artistica de cunho cultural. destinados aos eventos promovidos e/ou…",

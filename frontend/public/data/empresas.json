@@ -2900,9 +2900,9 @@
         "desde": "2021-10-18"
       },
       {
-        "nome": "ERD PARTICIPACOES LTDA",
+        "nome": "EVERTON RABELO DUARTE",
         "qualificacao": "Sócio",
-        "desde": "2026-10-16"
+        "desde": "2023-08-18"
       },
       {
         "nome": "JOSE RAIMUNDO DE LIMA",
@@ -3674,9 +3674,9 @@
         "desde": "2021-04-30"
       },
       {
-        "nome": "ORELLO INTERMEDIACAO E AGENCIAMENTO DE SERVICOS LTDA",
+        "nome": "SVPS PARTICIPACOES LTDA",
         "qualificacao": "Sócio",
-        "desde": "2026-11-10"
+        "desde": "2026-02-10"
       }
     ],
     "sancoes": []
@@ -4732,7 +4732,7 @@
     "sancoes": []
   },
   "47125025000185": {
-    "razao_social": "MAGNO GERSON FILGUEIRAS SILVA ***04506***",
+    "razao_social": "MAGNO GERSON FILGUEIRAS SILVA 33104506353",
     "abertura": "2022-07-12",
     "situacao": "ATIVA",
     "natureza_juridica": "Empresário (Individual)",
@@ -5217,20 +5217,20 @@
     "abertura": "2015-08-21",
     "situacao": "ATIVA",
     "natureza_juridica": "Sociedade Empresária Limitada",
-    "porte": "DEMAIS",
+    "porte": "EMPRESA DE PEQUENO PORTE",
     "mei": false,
     "capital_social": 80000.0,
     "cnae": "Produção musical",
     "socios": [
       {
         "nome": "GUSTAVO DA HUNGRIA NEVES",
-        "qualificacao": "Administrador",
+        "qualificacao": "Sócio",
         "desde": "2015-08-21"
       },
       {
-        "nome": "HGP PARTICIPACOES EMPRESARIAIS LTDA",
-        "qualificacao": "Sócio",
-        "desde": "2026-10-27"
+        "nome": "MANOELA HUNGRIA DAS NEVES",
+        "qualificacao": "Sócio-Administrador",
+        "desde": "2022-02-15"
       }
     ],
     "sancoes": []
@@ -5880,7 +5880,7 @@
     "sancoes": []
   },
   "35420723000124": {
-    "razao_social": "VITORIA DE OLIVEIRA ARAUJO ***31883***",
+    "razao_social": "VITORIA DE OLIVEIRA ARAUJO 60631883398",
     "abertura": "2019-11-05",
     "situacao": "BAIXADA",
     "natureza_juridica": "Empresário (Individual)",
@@ -6331,9 +6331,14 @@
     "cnae": "Produção musical",
     "socios": [
       {
-        "nome": "F E RISSE MUSIC E PARTICIPACOES LTDA",
+        "nome": "DANYELLA MORAIS SOARES",
         "qualificacao": "Sócio",
-        "desde": "2026-10-21"
+        "desde": "2023-11-16"
+      },
+      {
+        "nome": "FILIPE ESTEVAO RISSE",
+        "qualificacao": "Sócio",
+        "desde": "2024-10-08"
       },
       {
         "nome": "JOSE MENDONCA CARVALHO NETO",
@@ -6341,9 +6346,9 @@
         "desde": "2023-11-16"
       },
       {
-        "nome": "MARIA MARCAL & PRODUCOES ARTISTICAS LTDA",
+        "nome": "MARIA EDUARDA MARCAL SOUSA",
         "qualificacao": "Sócio",
-        "desde": "2026-10-21"
+        "desde": "2023-11-16"
       },
       {
         "nome": "MAURICIO VIEIRA DE CARVALHO FILHO",
@@ -6351,19 +6356,9 @@
         "desde": "2023-11-16"
       },
       {
-        "nome": "VERTICE VENTURE PARTICIPACOES LTDA",
-        "qualificacao": "Sócio",
-        "desde": "2026-10-21"
-      },
-      {
         "nome": "WANDER DIVINO DE OLIVEIRA",
-        "qualificacao": "Administrador",
+        "qualificacao": "Sócio-Administrador",
         "desde": "2021-10-08"
-      },
-      {
-        "nome": "WORK ARTE LTDA",
-        "qualificacao": "Sócio",
-        "desde": "2026-10-21"
       }
     ],
     "sancoes": []
@@ -6639,7 +6634,7 @@
     "sancoes": []
   },
   "24055791000115": {
-    "razao_social": "CRISTIANI GONCALVES CAMPOS ***05182***",
+    "razao_social": "CRISTIANI GONCALVES CAMPOS 66205182300",
     "abertura": "2016-01-26",
     "situacao": "ATIVA",
     "natureza_juridica": "Empresário (Individual)",
@@ -6824,7 +6819,7 @@
     "sancoes": []
   },
   "40574666000178": {
-    "razao_social": "MARIA DE FATIMA SOUSA SANTOS ***85015***",
+    "razao_social": "MARIA DE FATIMA SOUSA SANTOS 22485015368",
     "abertura": "2021-01-26",
     "situacao": "ATIVA",
     "natureza_juridica": "Empresário (Individual)",
@@ -6878,7 +6873,7 @@
     "sancoes": []
   },
   "27028020000127": {
-    "razao_social": "FERNANDA MONTEIRO OLIVEIRA ***49448***",
+    "razao_social": "FERNANDA MONTEIRO OLIVEIRA 01849448302",
     "abertura": "2017-02-03",
     "situacao": "ATIVA",
     "natureza_juridica": "Empresário (Individual)",
@@ -8472,7 +8467,7 @@
     "porte": "DEMAIS",
     "mei": false,
     "capital_social": 0.0,
-    "cnae": "Atividades de associações de defesa de direitos sociais",
+    "cnae": "Atividades associativas não especificadas anteriormente",
     "socios": [
       {
         "nome": "JACQUES DOUGLAS OLIVEIRA ARANHA",
@@ -8679,11 +8674,6 @@
         "desde": "2026-01-23"
       },
       {
-        "nome": "CRIATIVE MUSIC LTDA",
-        "qualificacao": "Sócio",
-        "desde": "2026-11-11"
-      },
-      {
         "nome": "CRT PRODUCOES ARTISTICAS LTDA",
         "qualificacao": "Sócio",
         "desde": "2026-09-15"
@@ -8700,7 +8690,7 @@
       },
       {
         "nome": "IVANILDO MEDEIROS NUNES",
-        "qualificacao": "Administrador",
+        "qualificacao": "Sócio-Administrador",
         "desde": "2025-11-18"
       },
       {
@@ -8727,6 +8717,11 @@
         "nome": "R & R MUSIC LTDA",
         "qualificacao": "Sócio",
         "desde": "2026-01-23"
+      },
+      {
+        "nome": "SAAD PRODUCOES ARTISTICAS LTDA",
+        "qualificacao": "Sócio",
+        "desde": "2026-04-08"
       },
       {
         "nome": "SANTORO PRODUCAO MUSICAL LTDA",
@@ -8824,7 +8819,7 @@
     "cnae": "Comércio varejista especializado de equipamentos e suprimentos de informática",
     "socios": [
       {
-        "nome": "LAIS MOREIRA MARTINS DO NASCIMENTO",
+        "nome": "LAIS MOREIRA MARTINS DA SILVA",
         "qualificacao": "Sócio-Administrador",
         "desde": "2025-08-25"
       }
@@ -9275,7 +9270,7 @@
     "sancoes": []
   },
   "28555292000148": {
-    "razao_social": "MOBIX RENT A CAR LTDA",
+    "razao_social": "MOBIX RENT A CARLTDA",
     "abertura": "2017-09-01",
     "situacao": "ATIVA",
     "natureza_juridica": "Sociedade Empresária Limitada",
@@ -9764,19 +9759,14 @@
     "cnae": "Atividades de organizações associativas ligadas à cultura e à arte",
     "socios": [
       {
-        "nome": "ALIOMAR DE JESUS ALMEIDA",
-        "qualificacao": "Diretor",
-        "desde": "2026-08-13"
-      },
-      {
         "nome": "ANTONIO CARLOS DOS SANTOS VOVO",
         "qualificacao": "Presidente",
         "desde": "2006-08-29"
       },
       {
-        "nome": "FERNANDO FERREIRA DE ANDRADE FILHO",
+        "nome": "DARIO DA PASCOA",
         "qualificacao": "Diretor",
-        "desde": "2026-08-13"
+        "desde": "2006-07-13"
       },
       {
         "nome": "JOSE CARLOS DOS SANTOS",
@@ -9810,6 +9800,24 @@
         "nome": "ANTONIO CARLOS SANTOS DE FREITAS",
         "qualificacao": "Sócio-Administrador",
         "desde": "2012-10-30"
+      }
+    ],
+    "sancoes": []
+  },
+  "51454349000134": {
+    "razao_social": "LRA ENGENHARIA LTDA",
+    "abertura": "2023-07-17",
+    "situacao": "ATIVA",
+    "natureza_juridica": "Sociedade Empresária Limitada",
+    "porte": "MICRO EMPRESA",
+    "mei": false,
+    "capital_social": 100000.0,
+    "cnae": "Manutenção e reparação de outras máquinas e equipamentos para usos industriais não especificados anteriormente",
+    "socios": [
+      {
+        "nome": "LUAN RIBEIRO DE ARAUJO",
+        "qualificacao": "Sócio-Administrador",
+        "desde": "2023-07-17"
       }
     ],
     "sancoes": []
@@ -10211,15 +10219,15 @@
     "abertura": "2023-07-18",
     "situacao": "ATIVA",
     "natureza_juridica": "Sociedade Empresária Limitada",
-    "porte": "DEMAIS",
+    "porte": "MICRO EMPRESA",
     "mei": false,
     "capital_social": 950000.0,
     "cnae": "Serviços de organização de feiras, congressos, exposições e festas",
     "socios": [
       {
-        "nome": "RODRIGO PINTO DOS SANTOS",
+        "nome": "VANDERSON CORREIA FERNANDES",
         "qualificacao": "Sócio-Administrador",
-        "desde": "2026-11-03"
+        "desde": "2025-11-21"
       }
     ],
     "sancoes": []
