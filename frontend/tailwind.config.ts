@@ -20,6 +20,8 @@ const config: Config = {
         display: ['"Fraunces Variable"', "Georgia", "serif"],
         sans: ['"Inter Variable"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
+        // Só na Missão Patrimônio: letreiros do jogo.
+        hud: ['"Barlow Condensed"', '"Arial Narrow"', "system-ui", "sans-serif"],
       },
       boxShadow: {
         cartao: "0 1px 0 rgba(20,26,43,.04), 0 8px 24px -12px rgba(20,26,43,.12)",

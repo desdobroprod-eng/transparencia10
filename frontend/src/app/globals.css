@@ -89,7 +89,114 @@
 @keyframes brilhoXP { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 .surgir { animation: surgir 320ms cubic-bezier(.2,.65,.3,1); }
 
+/* ── Missão Patrimônio (jogo) ──────────────────────────────────────────── */
+/* Placas do HUD: vidro escuro com um canto cortado e um fio da cor do estado. */
+.placa-jogo {
+  --cor: #F0CF4D;
+  background: linear-gradient(180deg, rgba(14,10,30,.86), rgba(8,6,20,.92));
+  border: 1px solid rgba(255,255,255,.14);
+  border-left: 3px solid var(--cor);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  color: #fff;
+}
+/* Botão principal do jogo */
+.btn-jogo {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .8rem 1.5rem;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 1.2rem; font-weight: 800; font-style: italic; line-height: 1;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: #fff;
+  background: linear-gradient(100deg, #C8102E 0%, #FF3D6E 55%, #FF8A3D 100%);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  transition: filter .2s, transform .2s;
+}
+.btn-jogo:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.btn-jogo:active { transform: translateY(1px); }
+.btn-jogo:disabled { filter: grayscale(1) brightness(.6); cursor: not-allowed; transform: none; }
+.btn-jogo-claro { background: #fff; color: #0B0F1A; }
+.btn-jogo-fio {
+  background: rgba(10,8,24,.72); color: #fff;
+  clip-path: none; border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.btn-jogo-fio:hover { border-color: #fff; }
+.btn-jogo-fio[aria-pressed="true"] { background: #38E1FF; border-color: #38E1FF; color: #06121a; }
+
+/* Letreiro do jogo */
+.letreiro {
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 800; font-style: italic; text-transform: uppercase; line-height: .86; letter-spacing: -.005em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.55);
+}
+.letreiro-ouro {
+  background: linear-gradient(180deg, #FFE98A 10%, #F0CF4D 45%, #FF8A3D 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none; filter: drop-shadow(0 6px 24px rgba(255,138,61,.45));
+  padding-right: .08em;
+}
+
+/* Marcador de obra sobre o mapa 3D */
+.marcador-missao {
+  --cor: #38E1FF;
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 9px 3px 3px;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 15px; font-weight: 700; line-height: 1; color: #fff;
+  background: rgba(8,6,20,.82);
+  border: 1px solid var(--cor);
+  box-shadow: 0 0 18px -4px var(--cor), 0 6px 18px rgba(0,0,0,.5);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .2s, color .2s, box-shadow .2s;
+  will-change: transform;
+}
+.marcador-missao:hover { background: rgba(8,6,20,1); box-shadow: 0 0 26px -2px var(--cor), 0 6px 18px rgba(0,0,0,.5); }
+.marcador-missao[data-ativo="true"] { background: var(--cor); color: #06121a; box-shadow: 0 0 0 4px rgba(255,255,255,.2), 0 0 36px var(--cor); }
+.marcador-num {
+  display: grid; place-items: center; width: 22px; height: 22px;
+  background: var(--cor); color: #06121a; font-size: 14px; font-weight: 800;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.marcador-missao[data-ativo="true"] .marcador-num { background: #06121a; color: var(--cor); }
+.marcador-txt { font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; }
+
+/* Marcador de obra sobre a câmera (Modo Rua) */
+.baliza-rua {
+  --cor: #38E1FF;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  color: #fff; text-align: center; will-change: transform;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,.75));
+}
+.baliza-losango {
+  display: grid; place-items: center; width: 54px; height: 54px;
+  background: var(--cor); color: #06121a; font-size: 26px; font-weight: 800; font-style: italic;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.baliza-rua[data-ativo="true"] .baliza-losango { width: 74px; height: 74px; font-size: 34px; animation: pulsoBaliza 1.6s ease-in-out infinite; }
+.baliza-nome {
+  margin-top: 6px; max-width: 210px; padding: 3px 8px;
+  background: rgba(8,6,20,.85); border-left: 3px solid var(--cor);
+  font-size: 17px; font-weight: 700; text-transform: uppercase; line-height: 1.05; letter-spacing: .02em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.baliza-rua:not([data-ativo="true"]) .baliza-nome { display: none; }
+.baliza-dist { margin-top: 3px; padding: 1px 7px; background: rgba(8,6,20,.7); font-size: 15px; font-weight: 600; letter-spacing: .03em; }
+.baliza-haste { width: 2px; height: 46px; margin-top: 4px; background: linear-gradient(180deg, var(--cor), transparent); }
+@keyframes pulsoBaliza { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* Entrada do letreiro e da faixa de missão */
+@keyframes entraLetreiro { 0% { opacity: 0; transform: translateX(-36px) skewX(-8deg); } 100% { opacity: 1; transform: none; } }
+@keyframes abreFaixa { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes sobeHud { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+.entra-letreiro { animation: entraLetreiro 700ms cubic-bezier(.2,.7,.2,1) backwards; }
+.abre-faixa { animation: abreFaixa 520ms cubic-bezier(.3,.7,.2,1) backwards; }
+.sobe-hud { animation: sobeHud 480ms cubic-bezier(.2,.7,.2,1) backwards; }
+
 @media (prefers-reduced-motion: reduce) {
+  .entra-letreiro, .abre-faixa, .sobe-hud, .baliza-rua[data-ativo="true"] .baliza-losango { animation: none; }
   .reveal-rise, .reveal-rise-1, .reveal-rise-2, .reveal-rise-3, .surgir { animation: none; }
   html { scroll-behavior: auto; }
 }
