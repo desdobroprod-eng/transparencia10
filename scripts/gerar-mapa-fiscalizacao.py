@@ -14,6 +14,7 @@ Gera o mapa do piloto de fiscalização cidadã (frontend/src/lib/mapa-centro-sa
   malha de ruas do OSM, praças e os prédios que o OSM tem mapeados no Centro
   (igrejas, palácios, mercados), com o nome quando existe. O OSM não tem a
   planta de cada casa do Centro; por isso a massa urbana é o quarteirão.
+  O traçado das ruas ("vias") serve para as luzes da rua e do trânsito.
 
 Coordenadas saem em metros, relativas a um ponto de origem no Centro
 (x = leste, y = norte), prontas para o Three.js.
@@ -121,7 +122,7 @@ def cidade_3d(ilha_ll) -> dict:
 
     recorte = _m(box(*BBOX_3D))
     terra = _m(ilha_ll).intersection(recorte)
-    ruas, predios, pracas, nomes_rua = [], [], [], {}
+    ruas, predios, pracas, nomes_rua, vias = [], [], [], {}, []
     for el in elementos:
         tags = el.get("tags", {})
         pts = [(g["lon"], g["lat"]) for g in el.get("geometry", [])]
@@ -130,6 +131,9 @@ def cidade_3d(ilha_ll) -> dict:
         if "highway" in tags:
             linha = _m(LineString(pts))
             ruas.append(linha)
+            # Traçado da via, para as luzes da rua e do trânsito na cena 3D.
+            if tags["highway"] != "pedestrian":
+                vias.append((linha, tags["highway"] in ("primary", "secondary", "tertiary")))
             nome = tags.get("name")
             if nome and tags["highway"] in ("primary", "secondary", "tertiary"):
                 # guarda o trecho mais longo de cada rua para posicionar o nome
@@ -175,6 +179,9 @@ def cidade_3d(ilha_ll) -> dict:
         "predios": [{"p": _anel(p.simplify(0.6)), "h": round(h, 1), **({"nome": n} if n else {})}
                     for p, h, n in predios if p.area > 40],
         "ruas": [rotulo_rua(n, l) for n, l in sorted(nomes_rua.items(), key=lambda kv: -kv[1].length)[:14]],
+        # t = 1 para avenidas e ruas de ligação (onde a cena mostra trânsito), 0 para ruas locais.
+        "vias": [{"p": [[round(x, 1), round(y, 1)] for x, y in l.simplify(1.5).coords], "t": int(principal)}
+                 for l, principal in vias if l.length > 25],
     }
 
 

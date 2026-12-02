@@ -184,3 +184,39 @@ export function distanciaMetros(lat1: number, lon1: number, lat2: number, lon2: 
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
 }
+
+// Rumo (graus, horário a partir do norte) de um ponto até outro.
+export function rumoGraus(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const rad = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * rad) * Math.cos(lat2 * rad);
+  const x = Math.cos(lat1 * rad) * Math.sin(lat2 * rad) - Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos((lon2 - lon1) * rad);
+  return (Math.atan2(y, x) / rad + 360) % 360;
+}
+
+// ── Estado de cada missão para quem está jogando ────────────────────────────
+export type EstadoMissao = "livre" | "explorada" | "analise" | "feita";
+
+export const ROTULO_ESTADO: Record<EstadoMissao, string> = {
+  livre: "Ninguém explorou ainda",
+  explorada: "Já explorada pela comunidade",
+  analise: "Seu relato está em análise",
+  feita: "Você concluiu esta missão",
+};
+// Cores frias e acesas, para se destacarem do pôr do sol do mapa.
+export const COR_ESTADO: Record<EstadoMissao, string> = {
+  livre: "#38E1FF",
+  explorada: "#FFC23D",
+  analise: "#B79CFF",
+  feita: "#7CF25C",
+};
+
+// A partir de que distância o Modo Rua considera que a pessoa chegou à obra.
+// Endereço aproximado no contrato pede uma folga maior.
+export const raioDeChegada = (aproximado: boolean) => (aproximado ? 150 : 60);
+
+// Posição de quem joga (GPS do aparelho).
+export interface Posicao {
+  lat: number;
+  lon: number;
+  precisao: number; // metros
+}

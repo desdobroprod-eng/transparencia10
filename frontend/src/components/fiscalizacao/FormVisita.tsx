@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SITUACOES, enviarVisita, reduzirFoto, type Missao, type Situacao } from "@/lib/fiscalizacao";
 import { BONUS_FOTO, xpBase } from "@/lib/jogo-patrimonio";
 
@@ -8,19 +8,31 @@ export default function FormVisita({
   missao,
   onFechar,
   onEnviado,
+  fotoInicial,
+  geoInicial,
 }: {
   missao: Missao;
   onFechar: () => void;
   onEnviado: (id: string, temFoto: boolean) => void;
+  // Quando a pessoa vem do Modo Rua: a foto tirada ali e a posição do GPS.
+  fotoInicial?: Blob | null;
+  geoInicial?: { lat: number; lng: number } | null;
 }) {
   const [situacao, setSituacao] = useState<Situacao | null>(null);
   const [comentario, setComentario] = useState("");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
-  const [foto, setFoto] = useState<File | null>(null);
+  const [foto, setFoto] = useState<Blob | null>(fotoInicial ?? null);
   const [previa, setPrevia] = useState<string | null>(null);
-  const [geo, setGeo] = useState<{ lat: number; lng: number } | null>(null);
-  const [geoMsg, setGeoMsg] = useState("");
+  const [geo, setGeo] = useState<{ lat: number; lng: number } | null>(geoInicial ?? null);
+  const [geoMsg, setGeoMsg] = useState(geoInicial ? "Localização registrada pelo Modo Rua." : "");
+
+  useEffect(() => {
+    if (!fotoInicial) return;
+    const url = URL.createObjectURL(fotoInicial);
+    setPrevia(url);
+    return () => URL.revokeObjectURL(url);
+  }, [fotoInicial]);
   const [consentimento, setConsentimento] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -29,7 +41,7 @@ export default function FormVisita({
 
   function escolherFoto(f: File | null) {
     setFoto(f);
-    if (previa) URL.revokeObjectURL(previa);
+    if (previa && foto !== fotoInicial) URL.revokeObjectURL(previa);
     setPrevia(f ? URL.createObjectURL(f) : null);
   }
 
@@ -58,7 +70,8 @@ export default function FormVisita({
         comentario,
         nome,
         email,
-        foto: foto ? await reduzirFoto(foto) : null,
+        // A foto do Modo Rua já sai reduzida da câmera.
+        foto: foto ? (foto instanceof File ? await reduzirFoto(foto) : foto) : null,
         latitude: geo?.lat ?? null,
         longitude: geo?.lng ?? null,
       });
@@ -152,13 +165,23 @@ export default function FormVisita({
         </label>
 
         <div className="mt-4">
-          <button
-            type="button"
-            onClick={pegarLocalizacao}
-            className="rounded-full border border-white/20 px-4 py-2 text-sm hover:border-white/50"
-          >
-            Registrar minha localização (opcional)
-          </button>
+          {geo ? (
+            <button
+              type="button"
+              onClick={() => { setGeo(null); setGeoMsg("A localização não será enviada."); }}
+              className="rounded-full border border-white/20 px-4 py-2 text-sm hover:border-white/50"
+            >
+              Não enviar minha localização
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={pegarLocalizacao}
+              className="rounded-full border border-white/20 px-4 py-2 text-sm hover:border-white/50"
+            >
+              Registrar minha localização (opcional)
+            </button>
+          )}
           {geoMsg && <p className="mt-1.5 text-xs text-tinta-400" role="status">{geoMsg}</p>}
         </div>
 
