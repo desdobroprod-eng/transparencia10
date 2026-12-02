@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Fraunces, Inter } from "next/font/google";
 import CountUp from "@/components/landing/CountUp";
 import BlurText from "@/components/landing/BlurText";
 import ScrollReveal from "@/components/landing/ScrollReveal";
@@ -14,32 +13,13 @@ import { LogoIcon } from "@/components/Logo";
 import BaseLegal from "@/components/BaseLegal";
 import creditosData from "../../../public/cultura/CREDITOS.json";
 
-// Tipografia editorial: serifa de alto contraste (Fraunces) para títulos e
-// Inter para corpo. Carregadas via next/font (compatível com static export).
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
+// As fontes (Fraunces, Inter, JetBrains Mono) já vêm do globals.css.
 const BASE = "/transparencia10";
 // ?painel=1 sinaliza entrada intencional no painel — a raiz "nua" segue
 // redirecionando para a landing pública; com o parâmetro, mostra o portão.
 const PAINEL = "/transparencia10/?painel=1";
 
-// ── Paleta editorial (docs/BRANDING.md) ────────────────────────────────────
-const TINTA = "#0B0B0C";
-const PAPEL = "#F7F3EC";
-const CARMIM = "#C8102E";
-const DOURADO = "#E2B100";
-const COBALTO = "#1B3A8B";
+const FISCALIZE = "/transparencia10/fiscalize/";
 
 // ── Créditos das imagens (lidos de public/cultura/CREDITOS.json) ────────────
 interface Credito {
@@ -218,200 +198,203 @@ const PASSOS = [
   },
 ];
 
+// Cabeçalho de seção: rótulo em mono, título em serifa e texto de apoio.
+function TituloSecao({
+  rotulo,
+  titulo,
+  children,
+  escuro = false,
+}: {
+  rotulo: string;
+  titulo: string;
+  children?: React.ReactNode;
+  escuro?: boolean;
+}) {
+  return (
+    <ScrollReveal>
+      <p className={`eyebrow flex items-center gap-2 ${escuro ? "!text-ouro-300" : ""}`}>
+        <span
+          className={`inline-block h-1.5 w-1.5 rounded-full ${escuro ? "bg-ouro-500" : "bg-carmim-500"}`}
+          aria-hidden
+        />
+        {rotulo}
+      </p>
+      <h2
+        className={`mt-3 max-w-3xl font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-5xl ${
+          escuro ? "text-white" : "text-tinta-950"
+        }`}
+      >
+        {titulo}
+      </h2>
+      {children && (
+        <p
+          className={`mt-4 max-w-2xl text-base leading-relaxed sm:text-lg ${
+            escuro ? "text-tinta-300" : "text-tinta-600"
+          }`}
+        >
+          {children}
+        </p>
+      )}
+    </ScrollReveal>
+  );
+}
+
+const CONTEINER = "mx-auto w-full max-w-pagina px-4 sm:px-6";
+
 export default function LandingInicio() {
   const ESTATISTICAS = useEstatisticas();
+  const creditoHero = creditoDe("bumba-1.jpg");
   return (
-    <div
-      className={`${fraunces.variable} ${inter.variable} min-h-screen scroll-smooth bg-[#F7F3EC] text-[#0B0B0C] antialiased`}
-      style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
-    >
+    <div className="min-h-screen bg-papel-100 font-sans text-tinta-900 antialiased">
       {/* ╔══ HEADER PRÓPRIO ══╗ */}
       <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <div className="faixa-tricolor" aria-hidden />
+        <div className={`${CONTEINER} flex items-center justify-between gap-3 py-4`}>
           <a
             href="#topo"
-            className="flex items-center gap-2 text-[#F7F3EC]"
+            className="flex min-w-0 items-center gap-2.5 text-white"
             aria-label="Transparência Cultural — início"
           >
             <LogoIcon size={30} />
-            <span
-              className="text-lg font-semibold tracking-tight"
-              style={{ fontFamily: "var(--font-fraunces), serif" }}
-            >
+            <span className="truncate font-display text-lg font-semibold tracking-tight">
               Transparência Cultural
             </span>
           </a>
-          <a
-            href={PAINEL}
-            className="rounded-full border border-[#F7F3EC]/40 px-4 py-2 text-sm font-medium text-[#F7F3EC] transition hover:bg-[#F7F3EC] hover:text-[#0B0B0C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F3EC]"
-          >
-            Ver o painel
-          </a>
+          <nav aria-label="Atalhos" className="flex shrink-0 items-center gap-2">
+            <a
+              href={FISCALIZE}
+              className="hidden rounded-full px-4 py-2 text-sm font-semibold text-ouro-300 transition hover:text-ouro-100 sm:inline-flex"
+            >
+              ◆ Missão Patrimônio
+            </a>
+            <a
+              href={PAINEL}
+              className="btn border border-white/25 !px-4 !py-2 text-white hover:border-white/60"
+            >
+              Ver o painel
+            </a>
+          </nav>
         </div>
       </header>
 
       {/* ╔══ HERO ══╗ */}
-      <section
-        id="topo"
-        className="relative flex min-h-screen items-center overflow-hidden"
-      >
-        <img
-          src={`${BASE}/cultura/bumba-1.jpg`}
-          alt="Pandeirões do Bumba meu Boi do Maranhão durante apresentação."
-          className="absolute inset-0 h-full w-full object-cover"
-          fetchPriority="high"
-        />
-        {/* Overlay tinta para contraste do texto */}
+      <section id="topo" className="relative overflow-hidden bg-tinta-950 pb-36 pt-28 text-papel-100 sm:pt-36">
+        <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(11,11,12,0.78) 0%, rgba(11,11,12,0.55) 40%, rgba(11,11,12,0.82) 100%)",
-          }}
+          className="pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #C8102E 0%, transparent 65%)" }}
+          aria-hidden
         />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-32 sm:px-8">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#0B0B0C]/40 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#F7F3EC] ring-1 ring-[#F7F3EC]/20">
-            <span
-              className="inline-block h-1.5 w-1.5 rounded-full"
-              style={{ background: DOURADO }}
-            />
-            Portal Transparência Cultural do Brasil
-          </p>
+        <div className={`${CONTEINER} relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]`}>
+          <div>
+            <p className="eyebrow reveal-rise flex items-center gap-2 !text-ouro-300">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-ouro-500" aria-hidden />
+              Portal Transparência Cultural do Brasil
+            </p>
 
-          <h1
-            className="max-w-4xl text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-[1.02] tracking-tight text-[#F7F3EC]"
-            style={{ fontFamily: "var(--font-fraunces), serif" }}
-          >
-            <BlurText text="A cultura do Maranhão é pública." />
-            <span className="mt-1 block" style={{ color: CARMIM }}>
-              <BlurText text="A fiscalização também." delay={520} />
-            </span>
-          </h1>
+            <h1 className="mt-5 font-display text-[clamp(2.5rem,6.4vw,5rem)] font-semibold leading-[1.02] tracking-tight text-white">
+              <BlurText text="A cultura do Maranhão é pública." />
+              <span className="mt-1 block italic text-ouro-300">
+                <BlurText text="A fiscalização também." delay={520} />
+              </span>
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#F7F3EC]/85 sm:text-xl">
-            Reunimos contratos, empresas e indicadores dos gastos públicos com
-            cultura e organizamos tudo num painel aberto. Começando pelo
-            Maranhão — para que o cidadão acompanhe, confira e cobre.
-          </p>
+            <p className="reveal-rise-2 mt-6 max-w-xl text-base leading-relaxed text-tinta-300 sm:text-lg">
+              Reunimos contratos, empresas e indicadores dos gastos públicos com
+              cultura e organizamos tudo num painel aberto. Começando pelo
+              Maranhão — para que o cidadão acompanhe, confira e cobre.
+            </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href={PAINEL}
-              className="rounded-full px-6 py-3 text-base font-semibold text-[#F7F3EC] shadow-lg transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-[#F7F3EC]"
-              style={{ background: CARMIM }}
-            >
-              Explorar o painel
-            </a>
-            <a
-              href="#como-funciona"
-              className="rounded-full border border-[#F7F3EC]/50 px-6 py-3 text-base font-semibold text-[#F7F3EC] transition hover:bg-[#F7F3EC]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F3EC]"
-            >
-              Como funciona
-            </a>
+            <div className="reveal-rise-3 mt-8 flex flex-wrap items-center gap-3">
+              <a href={PAINEL} className="btn-primario">
+                Explorar o painel →
+              </a>
+              <a
+                href="#como-funciona"
+                className="btn border border-white/20 text-white hover:border-white/50"
+              >
+                Como funciona
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Scroll cue */}
-        <a
-          href="#numeros"
-          aria-label="Rolar para os números"
-          className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-[#F7F3EC]/80 transition hover:text-[#F7F3EC]"
-        >
-          <span className="flex flex-col items-center gap-1">
-            <span className="text-[0.7rem] uppercase tracking-[0.2em]">
-              Role
-            </span>
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="animate-bounce"
-            >
-              <path
-                d="M12 5v14M6 13l6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+          {/* Foto enquadrada, com crédito na legenda */}
+          <figure className="reveal-rise-2 relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl border border-ouro-500/40"
+              aria-hidden
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-elevado">
+              <img
+                src={`${BASE}/cultura/bumba-1.jpg`}
+                alt="Pandeirões do Bumba meu Boi do Maranhão durante apresentação."
+                className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+                fetchPriority="high"
               />
-            </svg>
-          </span>
-        </a>
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-tinta-950/90 to-transparent p-5 pt-16">
+                <p className="font-display text-xl font-semibold text-white">Bumba meu boi</p>
+                {creditoHero && (
+                  <p className="mt-1 font-mono text-[10px] leading-relaxed text-white/70">
+                    Imagem: {creditoHero.autor} — {creditoHero.licenca}, via Wikimedia Commons
+                  </p>
+                )}
+              </figcaption>
+            </div>
+          </figure>
+        </div>
       </section>
 
       {/* ╔══ FAIXA DE IMPACTO (CountUp) ══╗ */}
-      <section id="numeros" className="bg-[#0B0B0C] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <ScrollReveal>
-            <p className="mb-10 max-w-2xl text-sm uppercase tracking-[0.18em] text-[#F7F3EC]/60">
-              O que já está sob acompanhamento
-            </p>
-          </ScrollReveal>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-            {ESTATISTICAS.map((e, i) => (
-              <ScrollReveal key={e.rotulo} delay={i * 90}>
-                <div className="border-t-2 border-[#F7F3EC]/15 pt-4">
-                  <dt
-                    className="text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-none tracking-tight"
-                    style={{
-                      fontFamily: "var(--font-fraunces), serif",
-                      color: DOURADO,
-                    }}
-                  >
-                    <CountUp
-                      to={e.valor}
-                      decimals={e.decimals}
-                      prefix={e.prefixo}
-                      suffix={e.sufixo}
-                      duration={2}
-                    />
-                  </dt>
-                  <dd className="mt-3 text-sm leading-snug text-[#F7F3EC]/75">
-                    {e.rotulo}
-                  </dd>
-                </div>
-              </ScrollReveal>
-            ))}
-          </dl>
-        </div>
+      <section id="numeros" aria-labelledby="numeros-titulo" className={`${CONTEINER} relative -mt-20 scroll-mt-8`}>
+        <h2 id="numeros-titulo" className="eyebrow mb-4 !text-tinta-300">
+          O que já está sob acompanhamento
+        </h2>
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {ESTATISTICAS.map((e, i) => (
+            <ScrollReveal key={e.rotulo} delay={i * 90} className="h-full">
+              <div className="cartao relative flex h-full flex-col-reverse justify-end overflow-hidden p-5 sm:p-6">
+                <span
+                  className={`absolute inset-x-0 top-0 h-1 ${
+                    ["bg-carmim-500", "bg-cobalto-500", "bg-ouro-500", "bg-tinta-900"][i % 4]
+                  }`}
+                  aria-hidden
+                />
+                <dt className="mt-3 text-sm leading-snug text-tinta-600">{e.rotulo}</dt>
+                <dd className="numero text-[clamp(1.5rem,4.6vw,2.6rem)] font-semibold leading-none text-tinta-950">
+                  <CountUp
+                    to={e.valor}
+                    decimals={e.decimals}
+                    prefix={e.prefixo}
+                    suffix={e.sufixo}
+                    duration={2}
+                  />
+                </dd>
+              </div>
+            </ScrollReveal>
+          ))}
+        </dl>
       </section>
 
       {/* ╔══ O QUE FAZEMOS (SpotlightCard) ══╗ */}
       <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <ScrollReveal>
-            <h2
-              className="max-w-3xl text-[clamp(1.9rem,4.5vw,3.2rem)] font-semibold leading-tight tracking-tight"
-              style={{ fontFamily: "var(--font-fraunces), serif" }}
-            >
-              O que fazemos
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-[#6B7280]">
-              Trabalhamos só com dado público e fonte linkada. Mostramos os
-              fatos como estão nos registros oficiais, para que qualquer pessoa
-              confira na origem.
-            </p>
-          </ScrollReveal>
+        <div className={CONTEINER}>
+          <TituloSecao rotulo="O portal" titulo="O que fazemos">
+            Trabalhamos só com dado público e fonte linkada. Mostramos os
+            fatos como estão nos registros oficiais, para que qualquer pessoa
+            confira na origem.
+          </TituloSecao>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6">
             {O_QUE_FAZEMOS.map((c, i) => (
-              <ScrollReveal key={c.titulo} delay={i * 80}>
-                <SpotlightCard className="h-full rounded-md border border-[#0B0B0C]/10 bg-white p-7 shadow-sm">
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: CARMIM }}
-                  >
+              <ScrollReveal key={c.titulo} delay={i * 80} className="h-full">
+                <SpotlightCard className="cartao h-full p-6 sm:p-8">
+                  <span className="numero text-sm font-semibold text-carmim-500">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3
-                    className="mt-2 text-xl font-semibold"
-                    style={{ fontFamily: "var(--font-fraunces), serif" }}
-                  >
+                  <h3 className="mt-3 font-display text-2xl font-semibold leading-snug tracking-tight text-tinta-950">
                     {c.titulo}
                   </h3>
-                  <p className="mt-2 text-[#6B7280]">{c.texto}</p>
+                  <p className="mt-3 leading-relaxed text-tinta-600">{c.texto}</p>
                 </SpotlightCard>
               </ScrollReveal>
             ))}
@@ -423,27 +406,14 @@ export default function LandingInicio() {
       <VideoCultural />
 
       {/* ╔══ GALERIA CULTURAL ══╗ */}
-      <section className="bg-[#0B0B0C] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <ScrollReveal>
-            <p
-              className="text-sm uppercase tracking-[0.18em]"
-              style={{ color: DOURADO }}
-            >
-              Patrimônio vivo
-            </p>
-            <h2
-              className="mt-3 max-w-3xl text-[clamp(1.9rem,4.5vw,3.2rem)] font-semibold leading-tight tracking-tight text-[#F7F3EC]"
-              style={{ fontFamily: "var(--font-fraunces), serif" }}
-            >
-              A cultura que esses recursos sustentam
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-[#F7F3EC]/70">
-              Bumba meu boi, Tambor de Crioula e Cacuriá: manifestações que
-              fazem do Maranhão um dos centros mais ricos da cultura popular
-              brasileira. Fiscalizar é, antes de tudo, cuidar delas.
-            </p>
-          </ScrollReveal>
+      <section className="relative mt-20 overflow-hidden bg-tinta-950 py-20 sm:mt-28 sm:py-28">
+        <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
+        <div className={`${CONTEINER} relative`}>
+          <TituloSecao escuro rotulo="Patrimônio vivo" titulo="A cultura que esses recursos sustentam">
+            Bumba meu boi, Tambor de Crioula e Cacuriá: manifestações que
+            fazem do Maranhão um dos centros mais ricos da cultura popular
+            brasileira. Fiscalizar é, antes de tudo, cuidar delas.
+          </TituloSecao>
 
           <div className="mt-10">
             <GaleriaCultural fotos={FOTOS_GALERIA} />
@@ -452,32 +422,21 @@ export default function LandingInicio() {
       </section>
 
       {/* ╔══ COMO FUNCIONA ══╗ */}
-      <section id="como-funciona" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <ScrollReveal>
-            <h2
-              className="max-w-3xl text-[clamp(1.9rem,4.5vw,3.2rem)] font-semibold leading-tight tracking-tight"
-              style={{ fontFamily: "var(--font-fraunces), serif" }}
-            >
-              Como funciona
-            </h2>
-          </ScrollReveal>
+      <section id="como-funciona" className="scroll-mt-8 py-20 sm:py-28">
+        <div className={CONTEINER}>
+          <TituloSecao rotulo="Método" titulo="Como funciona" />
 
-          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+          <ol className="mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
             {PASSOS.map((p, i) => (
-              <ScrollReveal key={p.n} delay={i * 100} as="li">
-                <div className="border-t-2 pt-5" style={{ borderColor: COBALTO }}>
-                  <span
-                    className="block text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-none"
-                    style={{
-                      fontFamily: "var(--font-fraunces), serif",
-                      color: COBALTO,
-                    }}
-                  >
+              <ScrollReveal key={p.n} delay={i * 100} as="li" className="h-full">
+                <div className="cartao-plano h-full border-t-2 !border-t-cobalto-500 p-6 sm:p-7">
+                  <span className="numero block text-4xl font-semibold leading-none text-cobalto-500 sm:text-5xl">
                     {p.n}
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold">{p.titulo}</h3>
-                  <p className="mt-2 text-[#6B7280]">{p.texto}</p>
+                  <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-tinta-950">
+                    {p.titulo}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-tinta-600">{p.texto}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -486,8 +445,8 @@ export default function LandingInicio() {
       </section>
 
       {/* ╔══ BASE LEGAL (explicada para o público) ══╗ */}
-      <section className="bg-[#F7F3EC] pb-20 sm:pb-28">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+      <section className="pb-20 sm:pb-28">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <ScrollReveal>
             <BaseLegal compacto />
           </ScrollReveal>
@@ -495,38 +454,52 @@ export default function LandingInicio() {
       </section>
 
       {/* ╔══ CTA FINAL ══╗ */}
-      <section className="bg-[#C8102E] py-20 text-[#F7F3EC] sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <ScrollReveal>
-            <h2
-              className="text-[clamp(1.9rem,5vw,3.4rem)] font-semibold leading-tight tracking-tight"
-              style={{ fontFamily: "var(--font-fraunces), serif" }}
-            >
-              Os dados são públicos. Agora estão organizados.
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-[#F7F3EC]/90">
-              Explore os contratos, as empresas e os cruzamentos por conta
-              própria. Cada número leva à sua fonte oficial.
-            </p>
-            <a
-              href={PAINEL}
-              className="mt-8 inline-block rounded-full bg-[#F7F3EC] px-7 py-3 text-base font-semibold text-[#0B0B0C] transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#C8102E] focus-visible:ring-[#F7F3EC]"
-            >
-              Explorar o painel
-            </a>
-          </ScrollReveal>
-        </div>
+      <section className={`${CONTEINER} pb-20 sm:pb-28`}>
+        <ScrollReveal>
+          <div className="relative overflow-hidden rounded-3xl bg-tinta-950 px-6 py-14 text-papel-100 shadow-elevado sm:px-14 sm:py-20">
+            <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
+            <div
+              className="pointer-events-none absolute -bottom-48 -right-32 h-[30rem] w-[30rem] rounded-full opacity-30 blur-3xl"
+              style={{ background: "radial-gradient(circle, #C8102E 0%, transparent 65%)" }}
+              aria-hidden
+            />
+            <div className="relative max-w-3xl">
+              <p className="eyebrow flex items-center gap-2 !text-ouro-300">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-ouro-500" aria-hidden />
+                Comece por aqui
+              </p>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+                Os dados são públicos.{" "}
+                <span className="italic text-ouro-300">Agora estão organizados.</span>
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-tinta-300 sm:text-lg">
+                Explore os contratos, as empresas e os cruzamentos por conta
+                própria. Cada número leva à sua fonte oficial.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href={PAINEL} className="btn-primario">
+                  Explorar o painel →
+                </a>
+                <a
+                  href={FISCALIZE}
+                  className="btn bg-ouro-500 text-tinta-950 hover:-translate-y-0.5 hover:bg-ouro-300"
+                >
+                  ◆ Missão Patrimônio
+                </a>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* ╔══ DISCLAIMER + CRÉDITOS + RODAPÉ ══╗ */}
-      <footer className="bg-[#0B0B0C] py-14 text-[#F7F3EC]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <footer className="bg-tinta-950 text-papel-100">
+        <div className="faixa-tricolor" aria-hidden />
+        <div className={`${CONTEINER} py-14`}>
           {/* Disclaimer */}
-          <div className="rounded-md border border-[#F7F3EC]/15 bg-[#F7F3EC]/[0.04] p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#F7F3EC]/70">
-              Dado público, não acusação
-            </p>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#F7F3EC]/75">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <p className="eyebrow !text-ouro-300">Dado público, não acusação</p>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-tinta-300">
               Este portal reúne e organiza registros públicos, com link para a
               fonte de cada um. Não faz juízo sobre pessoas ou empresas. Nome
               igual não confirma que se trata da mesma pessoa, e qualquer
@@ -537,17 +510,15 @@ export default function LandingInicio() {
 
           {/* Créditos das imagens */}
           <div className="mt-10">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#F7F3EC]/60">
-              Créditos das imagens
-            </h3>
-            <ul className="mt-3 grid gap-x-8 gap-y-2 text-sm text-[#F7F3EC]/65 sm:grid-cols-2">
+            <h3 className="eyebrow !text-tinta-400">Créditos das imagens</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-tinta-300 sm:grid-cols-2">
               {creditos.map((c) => (
                 <li key={c.arquivo}>
                   <a
                     href={c.fonte}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline-offset-2 hover:text-[#F7F3EC] hover:underline"
+                    className="underline decoration-white/20 underline-offset-2 transition hover:text-white hover:decoration-white/60"
                   >
                     Imagem: {c.autor} — {c.licenca}, via Wikimedia Commons
                   </a>
@@ -557,7 +528,7 @@ export default function LandingInicio() {
           </div>
 
           {/* Linha final */}
-          <div className="mt-10 flex flex-col gap-3 border-t border-[#F7F3EC]/15 pt-6 text-sm text-[#F7F3EC]/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-xs leading-relaxed text-tinta-400 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © 2026 10Dobro Prod · Portal Transparência Cultural do Brasil
             </p>

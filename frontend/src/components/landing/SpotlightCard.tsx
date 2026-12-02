@@ -15,8 +15,8 @@ interface SpotlightCardProps extends React.PropsWithChildren {
 
 /**
  * SpotlightCard — componente reactbits (Components/SpotlightCard), sem
- * dependências externas (compatível com static export). Apenas ajustamos o
- * estilo base para o tema editorial claro do portal.
+ * dependências externas (compatível com static export). O estilo base segue
+ * os cartões do portal: sobe de leve e ganha sombra no hover.
  */
 export default function SpotlightCard({
   children,
@@ -41,7 +41,7 @@ export default function SpotlightCard({
       onMouseLeave={() => setOpacity(0)}
       onFocus={() => setOpacity(1)}
       onBlur={() => setOpacity(0)}
-      className={`relative overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${className}`}
+      className={`relative overflow-hidden transition duration-300 hover:-translate-y-0.5 hover:shadow-elevado ${className}`}
     >
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-in-out"
@@ -50,7 +50,8 @@ export default function SpotlightCard({
           background: `radial-gradient(circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 70%)`,
         }}
       />
-      {children}
+      {/* Conteúdo acima do brilho */}
+      <div className="relative">{children}</div>
     </div>
   );
 }

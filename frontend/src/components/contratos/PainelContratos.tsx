@@ -14,20 +14,15 @@ import {
   CartesianGrid,
 } from "recharts";
 import type { Contrato } from "@/hooks/useDados";
-import { NOME_ENTE, ENTES, formatBRL, formatBRLcheio } from "@/lib/config";
+import { NOME_ENTE, ENTES, formatBRL, formatBRLcheio, formatBRLcurto } from "@/lib/config";
+import KpiCard from "@/components/visao/KpiCard";
 
+// Cores da marca usadas nos gráficos
 const COR = "#C8102E";
 const COR_SUAVE = "#1B3A8B";
-
-function Kpi({ rotulo, valor, nota }: { rotulo: string; valor: string; nota?: string }) {
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
-      <div className="text-xs font-medium uppercase tracking-wide text-gray-500">{rotulo}</div>
-      <div className="mt-1 text-2xl font-bold tabular-nums text-gray-900">{valor}</div>
-      {nota && <div className="mt-0.5 text-xs text-gray-500">{nota}</div>}
-    </div>
-  );
-}
+const COR_EIXO = "#646D8A";
+const COR_GRADE = "rgba(20,26,43,.08)";
+const COR_CURSOR = "rgba(20,26,43,.04)";
 
 function TooltipBRL({
   active,
@@ -41,11 +36,19 @@ function TooltipBRL({
   if (!active || !payload?.length) return null;
   const p = payload[0];
   return (
-    <div className="rounded-md border border-gray-200 bg-white px-3 py-2 text-xs shadow">
-      <div className="font-semibold text-gray-900">{p.payload.nomeCompleto ?? label}</div>
-      <div className="tabular-nums text-gray-700">{formatBRLcheio(p.value)}</div>
+    <div
+      className="max-w-[16rem] bg-white px-3.5 py-2.5 text-xs"
+      style={{
+        borderRadius: 12,
+        border: "1px solid rgba(20,26,43,.1)",
+        boxShadow: "0 8px 24px -12px rgba(20,26,43,.2)",
+        fontSize: 12,
+      }}
+    >
+      <div className="font-semibold leading-snug text-tinta-950">{p.payload.nomeCompleto ?? label}</div>
+      <div className="numero mt-1 font-semibold text-tinta-800">{formatBRLcheio(p.value)}</div>
       {p.payload.n !== undefined && (
-        <div className="text-gray-500">
+        <div className="mt-0.5 font-mono text-[11px] text-tinta-500">
           {p.payload.n} contrato{p.payload.n === 1 ? "" : "s"}
         </div>
       )}
@@ -53,7 +56,18 @@ function TooltipBRL({
   );
 }
 
-export default function PainelContratos({ contratos }: { contratos: Contrato[] }) {
+// Unidade que é o próprio órgão de cultura (secretaria ou fundação de patrimônio).
+// O resto entra pelo objeto do contrato (evento cultural ou obra em bem tombado).
+const ORGAO_CULTURA = /cultur|patrim[oô]nio hist/i;
+
+export default function PainelContratos({
+  contratos,
+  empenhadoEstado = 0,
+}: {
+  contratos: Contrato[];
+  // Total empenhado pelo Estado em cultura (Portal da Transparência do MA).
+  empenhadoEstado?: number;
+}) {
   const resumo = useMemo(() => {
     const total = contratos.reduce((s, c) => s + (c.valor || 0), 0);
     const fornecedores = new Set(contratos.map((c) => c.cnpj || c.fornecedor)).size;
@@ -93,7 +107,10 @@ export default function PainelContratos({ contratos }: { contratos: Contrato[] }
       return {
         nome: e.curto,
         nomeCompleto: NOME_ENTE[e.chave] ?? e.curto,
+        chave: e.chave,
         valor: lista.reduce((s, c) => s + (c.valor || 0), 0),
+        // parte contratada pelo próprio órgão de cultura
+        valorOrgao: lista.filter((c) => ORGAO_CULTURA.test(c.unidade || "")).reduce((s, c) => s + (c.valor || 0), 0),
         n: lista.length,
       };
     })
@@ -108,68 +125,139 @@ export default function PainelContratos({ contratos }: { contratos: Contrato[] }
   const media = resumo.total / n;
 
   return (
-    <section aria-label="Resumo dos contratos filtrados" className="mb-6 space-y-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi rotulo="Total contratado" valor={formatBRL(resumo.total)} />
-        <Kpi rotulo="Contratos" valor={n.toLocaleString("pt-BR")} />
-        <Kpi rotulo="Valor médio" valor={formatBRL(media)} />
-        <Kpi rotulo="Fornecedores" valor={resumo.fornecedores.toLocaleString("pt-BR")} />
+    <section aria-label="Resumo dos contratos filtrados" className="space-y-4">
+      {/* Números-chave */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <KpiCard rotulo="Total contratado" valor={<span title={formatBRL(resumo.total)}>{formatBRLcurto(resumo.total)}</span>} destaque />
+        <KpiCard rotulo="Contratos" cor="cobalto" valor={n.toLocaleString("pt-BR")} />
+        <KpiCard rotulo="Valor médio" cor="ouro" valor={<span title={formatBRL(media)}>{formatBRLcurto(media)}</span>} />
+        <KpiCard rotulo="Fornecedores" valor={resumo.fornecedores.toLocaleString("pt-BR")} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-gray-900">Maiores fornecedores por valor contratado</h2>
-          <div className="mt-2 h-72">
+      <div className="grid gap-4 lg:grid-cols-5">
+        {/* Maiores fornecedores */}
+        <div className="cartao min-w-0 p-5 sm:p-6 lg:col-span-3">
+          <p className="eyebrow">Por fornecedor</p>
+          <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-tinta-950">
+            Maiores fornecedores por valor contratado
+          </h2>
+          <div className="mt-5 h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={resumo.topFornecedores} layout="vertical" margin={{ left: 8, right: 16 }}>
-                <CartesianGrid horizontal={false} stroke="#eef0f3" />
-                <XAxis type="number" tickFormatter={(v) => formatBRL(v)} tick={{ fontSize: 11, fill: "#6b7280" }} />
-                <YAxis type="category" dataKey="nome" width={150} tick={{ fontSize: 11, fill: "#374151" }} />
-                <Tooltip content={<TooltipBRL />} cursor={{ fill: "#f3f4f6" }} />
-                <Bar dataKey="valor" fill={COR} radius={[0, 4, 4, 0]} />
+              <BarChart
+                data={resumo.topFornecedores}
+                layout="vertical"
+                margin={{ top: 0, left: 0, right: 12, bottom: 0 }}
+                barCategoryGap="28%"
+              >
+                <CartesianGrid horizontal={false} stroke={COR_GRADE} />
+                <XAxis
+                  type="number"
+                  tickFormatter={(v) => formatBRLcurto(v)}
+                  tick={{ fontSize: 11, fill: COR_EIXO }}
+                  axisLine={false}
+                  tickLine={false}
+                  tickCount={4}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="nome"
+                  width={132}
+                  tick={{ fontSize: 11, fill: "#323A55" }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip content={<TooltipBRL />} cursor={{ fill: COR_CURSOR }} />
+                <Bar dataKey="valor" fill={COR} radius={[0, 6, 6, 0]} maxBarSize={18} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
-            <h2 className="text-sm font-semibold text-gray-900">Valor contratado por ano</h2>
-            <div className="mt-2 h-28">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+          {/* Por ano */}
+          <div className="cartao p-5 sm:p-6">
+            <p className="eyebrow">Por ano</p>
+            <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-tinta-950">
+              Valor contratado por ano
+            </h2>
+            <div className="mt-4 h-36">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={resumo.anos} margin={{ left: 8, right: 8 }}>
-                  <XAxis dataKey="ano" tick={{ fontSize: 11, fill: "#374151" }} />
+                <BarChart data={resumo.anos} margin={{ top: 4, left: 0, right: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke={COR_GRADE} />
+                  <XAxis
+                    dataKey="ano"
+                    tick={{ fontSize: 12, fill: COR_EIXO }}
+                    axisLine={{ stroke: COR_GRADE }}
+                    tickLine={false}
+                  />
                   <YAxis hide />
-                  <Tooltip content={<TooltipBRL />} cursor={{ fill: "#f3f4f6" }} />
-                  <Bar dataKey="valor" fill={COR_SUAVE} radius={[4, 4, 0, 0]} />
+                  <Tooltip content={<TooltipBRL />} cursor={{ fill: COR_CURSOR }} />
+                  <Bar dataKey="valor" fill={COR_SUAVE} radius={[6, 6, 0, 0]} maxBarSize={44} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
-            <h2 className="text-sm font-semibold text-gray-900">Valor contratado por ente</h2>
-            <ul className="mt-3 space-y-2">
+          {/* Por ente */}
+          <div className="cartao flex-1 p-5 sm:p-6">
+            <p className="eyebrow">Por ente</p>
+            <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-tinta-950">
+              Contratos publicados no PNCP, por ente
+            </h2>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-tinta-600">
+              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-carmim-500" /> Órgão de cultura</span>
+              <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-carmim-300" /> Outras unidades, por objeto cultural ou obra em bem tombado</span>
+            </p>
+            <ul className="mt-5 space-y-4">
               {resumo.entes.map((e) => (
                 <li key={e.nome}>
-                  <div className="flex items-baseline justify-between gap-2 text-xs">
-                    <span className="font-medium text-gray-800">{e.nome}</span>
-                    <span className="tabular-nums text-gray-600">
-                      {formatBRL(e.valor)} · {e.n} contrato{e.n === 1 ? "" : "s"}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 text-sm font-semibold text-tinta-900">
+                      {e.nome}
+                      <span className="ml-2 whitespace-nowrap font-mono text-[11px] font-normal text-tinta-500">
+                        {e.n} contrato{e.n === 1 ? "" : "s"}
+                      </span>
+                    </span>
+                    <span className="numero shrink-0 text-sm font-semibold text-tinta-950">
+                      {formatBRL(e.valor)}
                     </span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-gray-100">
+                  <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-tinta-900/5">
                     <div
-                      className="h-2 rounded-full"
-                      style={{
-                        width: `${resumo.total ? Math.max(1, (e.valor / resumo.total) * 100) : 0}%`,
-                        background: COR,
-                      }}
+                      className="h-full bg-carmim-500"
+                      style={{ width: `${resumo.total ? (e.valorOrgao / resumo.total) * 100 : 0}%` }}
+                    />
+                    <div
+                      className="h-full bg-carmim-300"
+                      style={{ width: `${resumo.total ? ((e.valor - e.valorOrgao) / resumo.total) * 100 : 0}%` }}
                     />
                   </div>
+                  {e.valor - e.valorOrgao > 0 && e.valorOrgao > 0 && (
+                    <p className="mt-1 text-[11px] text-tinta-500">
+                      <span className="numero">{formatBRL(e.valorOrgao)}</span> do órgão de cultura ·{" "}
+                      <span className="numero">{formatBRL(e.valor - e.valorOrgao)}</span> de outras unidades
+                    </p>
+                  )}
+                  {e.valorOrgao === 0 && (
+                    <p className="mt-1 text-[11px] text-tinta-500">
+                      Sem secretaria de cultura identificada no PNCP; os contratos entram pelo objeto.
+                    </p>
+                  )}
+                  {e.chave === "maranhao_estado" && empenhadoEstado > 0 && (
+                    <p className="mt-1 text-[11px] text-tinta-500">
+                      A Secretaria de Cultura do Estado empenhou{" "}
+                      <strong className="numero text-tinta-800">{formatBRLcurto(empenhadoEstado)}</strong> no período; só
+                      esta parte virou contrato no PNCP.
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
+            <p className="nota mt-5 !p-3.5 text-xs">
+              <strong>Este gráfico não mede o gasto total com cultura.</strong> Ele soma só os
+              contratos publicados no PNCP. Convênios, editais, fomento e pessoal não passam por
+              contrato no PNCP e ficam de fora.
+            </p>
           </div>
         </div>
       </div>

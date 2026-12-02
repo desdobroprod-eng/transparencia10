@@ -126,37 +126,49 @@ export default function GrafoRede({
 
   const ALTURA = 500;
 
+  // Paleta do portal (tinta, papel, cobalto, ouro). Sem vermelho: a ligação
+  // entre nomes é informação neutra, não sinal de problema.
+  const COR = {
+    fundo: "#FCFAF7", // papel-50
+    empresa: "#48516E", // tinta-600
+    pessoa: "#1B3A8B", // cobalto-500
+    arestaMatch: "#B88F00", // ouro-600
+    arestaSocio: "#B0B6C8", // tinta-300
+    rotulo: "#323A55", // tinta-700
+  };
+
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
+      className="relative w-full overflow-hidden rounded-2xl border border-tinta-900/10 bg-papel-50 shadow-cartao"
       style={{ height: ALTURA }}
     >
       {/* Legenda */}
-      <div className="pointer-events-none absolute left-3 top-3 z-10 space-y-1 rounded-lg bg-white/90 px-3 py-2 text-[11px] text-gray-600 shadow-sm">
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-slate-500" />
+      <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-[18rem] space-y-1.5 rounded-xl border border-tinta-900/10 bg-white/95 px-3.5 py-3 text-[11px] leading-snug text-tinta-700 shadow-cartao">
+        <p className="eyebrow !text-[10px]">Legenda</p>
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-tinta-600" />
           Empresa contratada
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-blue-600" />
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-cobalto-500" />
           Pessoa (sócio / servidor)
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-0.5 w-5 bg-red-600" />
-          Nome completo igual (não confirma identidade)
+        <div className="flex items-center gap-2">
+          <span className="inline-block h-0.5 w-5 shrink-0 bg-ouro-600" />
+          Sobrenomes em comum entre sócio e servidor (não confirma parentesco)
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <span
-            className="inline-block h-0.5 w-5 border-t border-dashed border-gray-400"
+            className="inline-block h-0.5 w-5 shrink-0 border-t border-dashed border-tinta-400"
             style={{ borderTopWidth: 2 }}
           />
-          Sobrenome em comum
+          Sócio da empresa
         </div>
       </div>
 
       {!montado ? (
-        <div className="flex h-full w-full items-center justify-center text-sm text-gray-400">
+        <div className="flex h-full w-full items-center justify-center text-sm text-tinta-500">
           Carregando grafo…
         </div>
       ) : (
@@ -164,18 +176,18 @@ export default function GrafoRede({
           width={largura}
           height={ALTURA}
           graphData={dados}
-          backgroundColor="#f9fafb"
+          backgroundColor={COR.fundo}
           nodeRelSize={5}
           cooldownTicks={120}
           linkWidth={(l) => ((l as Aresta).tipo === "match" ? 2.5 : 1)}
           linkColor={(l) =>
-            (l as Aresta).tipo === "match" ? "#dc2626" : "#cbd5e1"
+            (l as Aresta).tipo === "match" ? COR.arestaMatch : COR.arestaSocio
           }
           linkLineDash={(l) =>
             (l as Aresta).tipo === "match" ? null : [4, 3]
           }
           nodeColor={(n) =>
-            (n as No).tipo === "empresa" ? "#64748b" : "#2563eb"
+            (n as No).tipo === "empresa" ? COR.empresa : COR.pessoa
           }
           nodeLabel={(n) => {
             const no = n as No;
@@ -195,10 +207,10 @@ export default function GrafoRede({
             const label = n.rotulo || "";
             if (!label) return;
             const fonte = 4;
-            ctx.font = `${fonte}px Inter, system-ui, sans-serif`;
+            ctx.font = `${fonte}px "Inter Variable", Inter, system-ui, sans-serif`;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillStyle = "#334155";
+            ctx.fillStyle = COR.rotulo;
             const max = 22;
             const txt = label.length > max ? label.slice(0, max) + "…" : label;
             ctx.fillText(txt, n.x ?? 0, (n.y ?? 0) + 6);

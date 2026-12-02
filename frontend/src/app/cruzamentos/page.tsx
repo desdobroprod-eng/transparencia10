@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useDados, type Cruzamento } from "@/hooks/useDados";
 import { ENTES, NOME_ENTE } from "@/lib/config";
 import KpiCard from "@/components/visao/KpiCard";
+import CabecalhoPagina from "@/components/ui/CabecalhoPagina";
 import DisclaimerInvestigacao from "@/components/investigacao/DisclaimerInvestigacao";
 import BaseLegal from "@/components/BaseLegal";
 import CardCruzamento from "@/components/investigacao/CardCruzamento";
@@ -15,12 +16,17 @@ const GrafoRede = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[500px] w-full items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-400">
+      <div className="flex h-[500px] w-full items-center justify-center rounded-2xl border border-tinta-900/10 bg-papel-50 text-sm text-tinta-500">
         Carregando grafo…
       </div>
     ),
   },
 );
+
+// Estilo dos botões de filtro (pílulas): ativo em tinta, inativo em contorno.
+const PILULA = "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition";
+const PILULA_ATIVA = "border-tinta-900 bg-tinta-900 text-white";
+const PILULA_INATIVA = "border-tinta-900/15 bg-white text-tinta-700 hover:border-tinta-900/40 hover:text-tinta-950";
 
 function norm(s: string): string {
   return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
@@ -65,183 +71,162 @@ export default function CruzamentosPage() {
   }, [filtrados]);
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
-        {/* Título */}
-        <header className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-            Coincidências de Nomes: Sócio × Servidor
-          </h1>
-          <p className="max-w-3xl text-sm text-gray-500">
-            Comparação entre nomes de sócios de empresas contratadas (Receita
-            Federal) e nomes de servidores públicos (Portal da Transparência),
-            apenas para apontar coincidências que merecem verificação.
-          </p>
-        </header>
+    <div className="pagina space-y-8">
+      {/* Título */}
+      <CabecalhoPagina rotulo="Coincidências de nomes · acesso restrito" titulo="Coincidências de nomes: sócio × servidor">
+        Comparação entre nomes de sócios de empresas contratadas (Receita
+        Federal) e nomes de servidores públicos (Portal da Transparência),
+        apenas para apontar coincidências que merecem verificação.
+      </CabecalhoPagina>
 
-        {/* Disclaimer fixo e obrigatório */}
-        <DisclaimerInvestigacao />
+      {/* Disclaimer fixo e obrigatório */}
+      <DisclaimerInvestigacao />
 
-        {/* Base legal — sempre visível, explicada para o público */}
-        <BaseLegal />
+      {/* Base legal — sempre visível, explicada para o público */}
+      <BaseLegal />
 
-        {/* Estado de erro */}
-        {erro && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
-            <strong>Erro ao carregar dados:</strong> {erro}. Os dados podem
-            estar desatualizados ou indisponíveis.
-          </div>
-        )}
+      {/* Estado de erro (tom neutro, sem vermelho nesta página) */}
+      {erro && (
+        <div role="alert" className="aviso">
+          <strong className="font-semibold text-tinta-950">Erro ao carregar dados:</strong> {erro}. Os dados podem
+          estar desatualizados ou indisponíveis.
+        </div>
+      )}
 
-        {/* KPIs */}
-        {loading ? (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="h-28 animate-pulse rounded-xl border border-gray-200 bg-white"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <KpiCard
-              rotulo="Cruzamentos"
-              valor={kpis.total}
-              detalhe="Coincidências de nome detectadas"
-            />
-            <KpiCard
-              rotulo="Nome idêntico"
-              valor={
-                <span className="text-amber-700">{kpis.exatos}</span>
-              }
-              detalhe="Nome completo igual — identidade não verificada"
-            />
-            <KpiCard
-              rotulo="Empresas"
-              valor={kpis.empresas}
-              detalhe="Fornecedores distintos"
-            />
-            <KpiCard
-              rotulo="Servidores"
-              valor={kpis.servidores}
-              detalhe="Servidores estaduais distintos"
-            />
-          </div>
-        )}
+      {/* KPIs */}
+      {loading ? (
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-32 animate-pulse rounded-2xl bg-tinta-900/10" />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <KpiCard
+            rotulo="Cruzamentos"
+            cor="cobalto"
+            valor={kpis.total.toLocaleString("pt-BR")}
+            detalhe="Coincidências de nome detectadas"
+          />
+          <KpiCard
+            rotulo="Nome idêntico"
+            cor="ouro"
+            valor={kpis.exatos.toLocaleString("pt-BR")}
+            detalhe="Nome completo igual — identidade não verificada"
+          />
+          <KpiCard
+            rotulo="Empresas"
+            cor="cobalto"
+            valor={kpis.empresas.toLocaleString("pt-BR")}
+            detalhe="Fornecedores distintos"
+          />
+          <KpiCard
+            rotulo="Servidores"
+            cor="cobalto"
+            valor={kpis.servidores.toLocaleString("pt-BR")}
+            detalhe="Servidores estaduais distintos"
+          />
+        </div>
+      )}
 
-        {/* Filtros */}
-        <section className="rounded-xl border border-gray-200 bg-white p-4">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-sm font-medium text-gray-600">
-                Ente:
-              </span>
+      {/* Filtros */}
+      <section aria-label="Filtros" className="cartao p-5 sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="rotulo-campo" id="filtro-ente">Ente</p>
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-labelledby="filtro-ente">
               <button
+                type="button"
                 onClick={() => setFiltroEnte("todos")}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  filtroEnte === "todos"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "border border-gray-300 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600"
-                }`}
+                aria-pressed={filtroEnte === "todos"}
+                className={`${PILULA} ${filtroEnte === "todos" ? PILULA_ATIVA : PILULA_INATIVA}`}
               >
                 Todos
               </button>
               {entesComDados.map((e) => (
                 <button
                   key={e.chave}
+                  type="button"
                   onClick={() => setFiltroEnte(e.chave)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    filtroEnte === e.chave
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "border border-gray-300 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600"
-                  }`}
+                  aria-pressed={filtroEnte === e.chave}
+                  className={`${PILULA} ${filtroEnte === e.chave ? PILULA_ATIVA : PILULA_INATIVA}`}
                 >
                   {e.curto}
                 </button>
               ))}
             </div>
+          </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
-              <input
-                type="checkbox"
-                checked={somenteExatos}
-                onChange={(e) => setSomenteExatos(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-tinta-700 lg:pb-1.5">
+            <input
+              type="checkbox"
+              checked={somenteExatos}
+              onChange={(e) => setSomenteExatos(e.target.checked)}
+              className="h-4 w-4 shrink-0 rounded border-tinta-900/30 accent-cobalto-500"
+            />
+            Somente nome idêntico
+          </label>
+        </div>
+      </section>
+
+      {/* Grafo de rede — peça central, só em telas md+ (ruim no mobile) */}
+      <section className="hidden md:block">
+        <div className="mb-4 flex items-baseline justify-between gap-3">
+          <h2 className="titulo-secao">Grafo de rede</h2>
+          <p className="text-xs text-tinta-500">Arraste os nós · role para dar zoom</p>
+        </div>
+        {loading ? (
+          <div className="h-[500px] w-full animate-pulse rounded-2xl bg-tinta-900/10" />
+        ) : ordenados.length === 0 ? (
+          <div className="cartao-plano flex h-[500px] w-full items-center justify-center text-sm text-tinta-600">
+            Nenhum cruzamento para os filtros selecionados.
+          </div>
+        ) : (
+          <GrafoRede cruzamentos={ordenados} />
+        )}
+      </section>
+
+      {/* Lista rankeada de cards (fallback mobile + detalhe) */}
+      <section>
+        <div className="mb-4 flex items-baseline justify-between gap-3">
+          <h2 className="titulo-secao flex flex-wrap items-center gap-3">
+            Cruzamentos detalhados
+            <span className="chip numero">{ordenados.length.toLocaleString("pt-BR")}</span>
+          </h2>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-56 animate-pulse rounded-2xl bg-tinta-900/10" />
+            ))}
+          </div>
+        ) : ordenados.length === 0 ? (
+          <div className="cartao-plano p-8 text-center text-sm text-tinta-600">
+            Nenhum cruzamento para os filtros selecionados.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {ordenados.map((c, i) => (
+              <CardCruzamento
+                key={`${c.contrato}-${c.cnpj}-${norm(c.servidor)}-${i}`}
+                c={c}
               />
-              Somente nome idêntico
-            </label>
+            ))}
           </div>
-        </section>
+        )}
+      </section>
 
-        {/* Grafo de rede — peça central, só em telas md+ (ruim no mobile) */}
-        <section className="hidden md:block">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-              Grafo de rede
-            </h2>
-            <p className="text-xs text-gray-400">
-              Arraste os nós · role para dar zoom
-            </p>
-          </div>
-          {loading ? (
-            <div className="h-[500px] w-full animate-pulse rounded-xl border border-gray-200 bg-white" />
-          ) : ordenados.length === 0 ? (
-            <div className="flex h-[500px] w-full items-center justify-center rounded-xl border border-gray-200 bg-white text-sm text-gray-400">
-              Nenhum cruzamento para os filtros selecionados.
-            </div>
-          ) : (
-            <GrafoRede cruzamentos={ordenados} />
-          )}
-        </section>
-
-        {/* Lista rankeada de cards (fallback mobile + detalhe) */}
-        <section>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-gray-500">
-              Cruzamentos detalhados
-              <span className="rounded-full bg-gray-200 px-2 py-0.5 font-mono text-xs text-gray-600">
-                {ordenados.length}
-              </span>
-            </h2>
-          </div>
-
-          {loading ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="h-40 animate-pulse rounded-xl border border-gray-200 bg-white"
-                />
-              ))}
-            </div>
-          ) : ordenados.length === 0 ? (
-            <div className="rounded-xl border border-gray-200 bg-white p-6 text-center text-sm text-gray-400">
-              Nenhum cruzamento para os filtros selecionados.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {ordenados.map((c, i) => (
-                <CardCruzamento
-                  key={`${c.contrato}-${c.cnpj}-${norm(c.servidor)}-${i}`}
-                  c={c}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* Nota de rodapé com as fontes */}
-        <footer className="border-t border-gray-200 pt-6 text-xs text-gray-400">
-          <p>
-            Fontes públicas: quadro societário via Receita Federal (CNPJ) ×
-            servidores estaduais via Portal da Transparência do Maranhão.
-            Nome igual <strong className="text-gray-500">não confirma que é a mesma
-            pessoa</strong>; a verificação de identidade compete aos órgãos de
-            controle.
-          </p>
-        </footer>
-      </div>
-    </main>
+      {/* Nota de rodapé com as fontes */}
+      <footer className="border-t border-tinta-900/10 pt-6 text-xs leading-relaxed text-tinta-600">
+        <p className="max-w-3xl">
+          Fontes públicas: quadro societário via Receita Federal (CNPJ) ×
+          servidores estaduais via Portal da Transparência do Maranhão.
+          Nome igual <strong className="font-semibold text-tinta-900">não confirma que é a mesma
+          pessoa</strong>; a verificação de identidade compete aos órgãos de
+          controle.
+        </p>
+      </footer>
+    </div>
   );
 }
