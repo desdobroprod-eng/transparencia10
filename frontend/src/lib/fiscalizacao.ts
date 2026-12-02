@@ -13,11 +13,11 @@ const H = { apikey: SUPABASE_CHAVE, Authorization: `Bearer ${SUPABASE_CHAVE}` };
 export type Situacao = "em_andamento" | "concluida" | "parada" | "nao_encontrada" | "outro";
 
 export const SITUACOES: { valor: Situacao; rotulo: string; icone: string }[] = [
-  { valor: "em_andamento", rotulo: "Obra em andamento", icone: "🏗️" },
-  { valor: "concluida", rotulo: "Obra concluída", icone: "✅" },
-  { valor: "parada", rotulo: "Obra parada", icone: "⏸️" },
-  { valor: "nao_encontrada", rotulo: "Não encontrei a obra", icone: "❓" },
-  { valor: "outro", rotulo: "Outra situação", icone: "📝" },
+  { valor: "em_andamento", rotulo: "Obra em andamento", icone: "▲" },
+  { valor: "concluida", rotulo: "Obra concluída", icone: "✓" },
+  { valor: "parada", rotulo: "Obra parada", icone: "■" },
+  { valor: "nao_encontrada", rotulo: "Não encontrei a obra", icone: "?" },
+  { valor: "outro", rotulo: "Outra situação", icone: "…" },
 ];
 
 export interface VisitaAprovada {
@@ -28,6 +28,8 @@ export interface VisitaAprovada {
   situacao: Situacao;
   comentario: string;
   autor: string;
+  // Código anônimo do autor (não é o e-mail), para somar os relatos da mesma pessoa.
+  autor_id?: string;
   foto_publica: string | null;
 }
 
@@ -125,7 +127,10 @@ export interface NovaVisita {
   longitude: number | null;
 }
 
-export async function enviarVisita(v: NovaVisita): Promise<void> {
+// Devolve o id do relato. Ele é gerado aqui, e não no banco, para o aparelho
+// conseguir reconhecer o próprio relato quando a moderação aprovar.
+export async function enviarVisita(v: NovaVisita): Promise<string> {
+  const id = crypto.randomUUID();
   let foto_envio: string | null = null;
   if (v.foto) {
     foto_envio = `${crypto.randomUUID()}.jpg`;
@@ -140,6 +145,7 @@ export async function enviarVisita(v: NovaVisita): Promise<void> {
     method: "POST",
     headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({
+      id,
       local_id: v.missao.id,
       local_nome: v.missao.titulo,
       situacao: v.situacao,
@@ -153,6 +159,7 @@ export async function enviarVisita(v: NovaVisita): Promise<void> {
     }),
   });
   if (!r.ok) throw new Error("Não foi possível registrar a visita. Confira os campos e tente de novo.");
+  return id;
 }
 
 // ── Moderação ────────────────────────────────────────────────────────────────

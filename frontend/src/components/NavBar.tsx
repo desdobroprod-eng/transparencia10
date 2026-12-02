@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LogoIcon } from "@/components/Logo";
 
@@ -9,8 +10,7 @@ const LINKS = [
   { href: "/contratos", label: "Contratos" },
   { href: "/empresas", label: "Empresas" },
   { href: "/emendas", label: "Emendas" },
-  { href: "/fiscalize", label: "Missão Patrimônio" },
-  { href: "/cruzamentos", label: "Coincidências de Nomes" },
+  { href: "/cruzamentos", label: "Coincidências" },
   { href: "/metodologia", label: "Metodologia" },
 ];
 
@@ -18,38 +18,80 @@ const BASE = "/transparencia10";
 
 export default function NavBar() {
   const pathname = usePathname();
-  // Normaliza removendo o basePath e trailing slash para comparar
+  // Normaliza removendo o basePath e a barra final para comparar
   const atual = (pathname || "/").replace(BASE, "").replace(/\/$/, "") || "/";
+  const [aberto, setAberto] = useState(false);
+
+  useEffect(() => setAberto(false), [pathname]);
+
+  const ativo = (href: string) => (href === "/" ? atual === "/" : atual.startsWith(href));
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-20 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <LogoIcon size={28} />
-            <span className="text-base font-bold text-gray-900 tracking-tight">Transparência Cultural</span>
-            <span className="hidden sm:inline text-xs text-gray-400">· do Brasil</span>
+    <header className="sticky top-0 z-30 bg-tinta-950/95 text-papel-100 backdrop-blur">
+      <div className="faixa-tricolor" aria-hidden />
+      <div className="mx-auto flex h-16 max-w-pagina items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="rounded-lg bg-papel-100 p-1">
+            <LogoIcon size={26} />
+          </span>
+          <span className="leading-none">
+            <span className="block font-display text-[17px] font-semibold tracking-tight">Transparência Cultural</span>
+            <span className="eyebrow mt-1 block !text-[9px] !text-tinta-400">Maranhão · dados públicos</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={ativo(l.href) ? "page" : undefined}
+              className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                ativo(l.href) ? "bg-white/10 text-white" : "text-tinta-300 hover:text-white"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/fiscalize"
+            aria-current={ativo("/fiscalize") ? "page" : undefined}
+            className="ml-2 inline-flex items-center gap-2 rounded-full bg-ouro-500 px-4 py-2 text-sm font-bold text-tinta-950 transition hover:-translate-y-0.5 hover:bg-ouro-300"
+          >
+            <span aria-hidden>◆</span> Missão Patrimônio
           </Link>
-          <nav className="flex items-center gap-1 overflow-x-auto">
-            {LINKS.map((l) => {
-              const ativo = l.href === "/" ? atual === "/" : atual.startsWith(l.href);
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
-                    ativo
-                      ? "bg-blue-600 text-white"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+        </nav>
+
+        <button
+          type="button"
+          className="rounded-lg border border-white/15 px-3 py-2 text-sm font-medium lg:hidden"
+          aria-expanded={aberto}
+          aria-controls="menu-movel"
+          onClick={() => setAberto((v) => !v)}
+        >
+          {aberto ? "Fechar" : "Menu"}
+        </button>
       </div>
+
+      {aberto && (
+        <nav id="menu-movel" className="border-t border-white/10 px-4 pb-4 pt-2 lg:hidden" aria-label="Principal">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={ativo(l.href) ? "page" : undefined}
+              className={`block rounded-xl px-3 py-3 text-base font-medium ${
+                ativo(l.href) ? "bg-white/10 text-white" : "text-tinta-300"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/fiscalize" className="mt-2 block rounded-xl bg-ouro-500 px-3 py-3 text-base font-bold text-tinta-950">
+            ◆ Missão Patrimônio
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

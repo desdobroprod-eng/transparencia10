@@ -10,6 +10,11 @@ Gera o mapa do piloto de fiscalização cidadã (frontend/src/lib/mapa-centro-sa
   OpenStreetMap em 27/10/2026. Quando o contrato não traz endereço que o OSM
   encontre, usa o bairro e marca "aproximado".
 
+- Cidade 3D (frontend/src/lib/mapa-centro-3d.json): quarteirões formados pela
+  malha de ruas do OSM, praças e os prédios que o OSM tem mapeados no Centro
+  (igrejas, palácios, mercados), com o nome quando existe. O OSM não tem a
+  planta de cada casa do Centro; por isso a massa urbana é o quarteirão.
+
 Coordenadas saem em metros, relativas a um ponto de origem no Centro
 (x = leste, y = norte), prontas para o Three.js.
 
@@ -27,6 +32,9 @@ from shapely.ops import polygonize, unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "frontend" / "src" / "lib" / "mapa-centro-sao-luis.json"
+SAIDA_3D = RAIZ / "frontend" / "src" / "lib" / "mapa-centro-3d.json"
+# Recorte da cidade 3D: Centro Histórico e Madre Deus (~2 km), onde estão as obras.
+BBOX_3D = (-44.3110, -2.5440, -44.2930, -2.5240)  # lon_min, lat_min, lon_max, lat_max
 UA = {"User-Agent": "PortalTransparenciaCultural/1.0 (contato@10dobroprod.com.br)"}
 
 # Origem do sistema local: Praça João Lisboa.
@@ -53,26 +61,29 @@ def para_metros(lat: float, lon: float) -> tuple[float, float]:
     return round(x, 1), round(y, 1)
 
 
+def overpass(q: str) -> list:
+    """Consulta o Overpass. O servidor público costuma responder "ocupado":
+    tenta de novo e alterna entre espelhos."""
+    espelhos = ["https://overpass-api.de/api/interpreter",
+                "https://overpass.kumi.systems/api/interpreter",
+                "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+    for tentativa in range(9):
+        try:
+            r = httpx.post(espelhos[tentativa % 3], data={"data": q}, headers=UA, timeout=200)
+            if r.status_code == 200 and r.text.lstrip().startswith("{"):
+                return r.json()["elements"]
+        except httpx.HTTPError:
+            pass
+        time.sleep(5 * (tentativa + 1))
+    raise SystemExit("Overpass indisponível — tente de novo mais tarde.")
+
+
 def aguas_osm():
     """Polígonos de água (natural=water) no recorte, montados a partir das vias."""
     lon0, lat0, lon1, lat1 = BBOX
-    q = (f'[out:json][timeout:90];(way["natural"="water"]({lat0},{lon0},{lat1},{lon1});'
-         f'relation["natural"="water"]({lat0},{lon0},{lat1},{lon1}););out geom;')
-    elementos = None
-    # O Overpass público costuma responder "ocupado" — tenta de novo e em espelho.
-    for tentativa in range(6):
-        url = ["https://overpass-api.de/api/interpreter",
-               "https://maps.mail.ru/osm/tools/overpass/api/interpreter"][tentativa % 2]
-        try:
-            r = httpx.post(url, data={"data": q}, headers=UA, timeout=180)
-            if r.status_code == 200 and r.text.lstrip().startswith("{"):
-                elementos = r.json()["elements"]
-                break
-        except httpx.HTTPError:
-            pass
-        time.sleep(10 * (tentativa + 1))
-    if elementos is None:
-        raise SystemExit("Overpass indisponível — tente de novo mais tarde.")
+    elementos = overpass(
+        f'[out:json][timeout:90];(way["natural"="water"]({lat0},{lon0},{lat1},{lon1});'
+        f'relation["natural"="water"]({lat0},{lon0},{lat1},{lon1}););out geom;')
     linhas = []
     for el in elementos:
         if el["type"] == "way" and el.get("geometry"):
@@ -83,6 +94,90 @@ def aguas_osm():
     return unary_union(list(polygonize(unary_union(linhas))))
 
 
+def _m(geom):
+    """Converte uma geometria lon/lat para metros locais."""
+    from shapely.ops import transform
+    return transform(lambda lon, lat, z=None: para_metros_f(lat, lon), geom)
+
+
+def para_metros_f(lat, lon):
+    x = (lon - ORIGEM_LON) * 111_320 * math.cos(math.radians(ORIGEM_LAT))
+    y = (lat - ORIGEM_LAT) * 110_574
+    return x, y
+
+
+def _anel(poligono, casas=1):
+    return [[round(x, casas), round(y, casas)] for x, y in poligono.exterior.coords][:-1]
+
+
+def cidade_3d(ilha_ll) -> dict:
+    """Quarteirões, praças, prédios e nomes de ruas do Centro, em metros."""
+    lon0, lat0, lon1, lat1 = BBOX_3D
+    cx = f"({lat0},{lon0},{lat1},{lon1})"
+    vias_tipo = "primary|secondary|tertiary|residential|pedestrian|living_street|unclassified"
+    elementos = overpass(
+        f'[out:json][timeout:120];(way["building"]{cx};way["highway"~"^({vias_tipo})$"]{cx};'
+        f'way["leisure"~"^(park|garden)$"]{cx};way["place"="square"]{cx};);out geom tags;')
+
+    recorte = _m(box(*BBOX_3D))
+    terra = _m(ilha_ll).intersection(recorte)
+    ruas, predios, pracas, nomes_rua = [], [], [], {}
+    for el in elementos:
+        tags = el.get("tags", {})
+        pts = [(g["lon"], g["lat"]) for g in el.get("geometry", [])]
+        if len(pts) < 2:
+            continue
+        if "highway" in tags:
+            linha = _m(LineString(pts))
+            ruas.append(linha)
+            nome = tags.get("name")
+            if nome and tags["highway"] in ("primary", "secondary", "tertiary"):
+                # guarda o trecho mais longo de cada rua para posicionar o nome
+                if nome not in nomes_rua or linha.length > nomes_rua[nome].length:
+                    nomes_rua[nome] = linha
+        elif len(pts) >= 4 and pts[0] == pts[-1]:
+            from shapely.geometry import Polygon
+            pol = _m(Polygon(pts)).buffer(0)
+            if pol.is_empty or pol.geom_type != "Polygon":
+                continue
+            if "building" in tags:
+                niveis = tags.get("building:levels", "")
+                altura = float(niveis) * 3.4 if niveis.replace(".", "").isdigit() else (11.0 if tags.get("name") else 8.0)
+                predios.append((pol, min(altura, 45.0), tags.get("name", "")))
+            else:
+                pracas.append(pol)
+
+    # Quarteirão = área fechada pelas ruas, recuada meia largura de rua.
+    malha = unary_union(ruas + [recorte.boundary, terra.boundary])
+    area_pracas = unary_union(pracas) if pracas else None
+    quadras = []
+    for q in polygonize(malha):
+        if not (350 < q.area < 60_000):
+            continue
+        q = q.intersection(terra).buffer(-5.5)
+        if area_pracas is not None:
+            q = q.difference(area_pracas.buffer(1))
+        for parte in ([q] if q.geom_type == "Polygon" else getattr(q, "geoms", [])):
+            if parte.geom_type == "Polygon" and parte.area > 250:
+                quadras.append(parte.simplify(1.2))
+
+    def rotulo_rua(nome, linha):
+        meio = linha.interpolate(0.5, normalized=True)
+        a, b = linha.interpolate(0.45, normalized=True), linha.interpolate(0.55, normalized=True)
+        return {"nome": nome, "x": round(meio.x, 1), "y": round(meio.y, 1),
+                "ang": round(math.atan2(b.y - a.y, b.x - a.x), 3)}
+
+    return {
+        "fonte": "© colaboradores do OpenStreetMap (ODbL)",
+        "limite": [round(v, 1) for v in recorte.bounds],
+        "quadras": [_anel(q) for q in quadras],
+        "pracas": [_anel(p.simplify(1.0)) for p in pracas if p.area > 150],
+        "predios": [{"p": _anel(p.simplify(0.6)), "h": round(h, 1), **({"nome": n} if n else {})}
+                    for p, h, n in predios if p.area > 40],
+        "ruas": [rotulo_rua(n, l) for n, l in sorted(nomes_rua.items(), key=lambda kv: -kv[1].length)[:14]],
+    }
+
+
 def main() -> None:
     r = httpx.get(
         "https://nominatim.openstreetmap.org/search",
@@ -91,7 +186,9 @@ def main() -> None:
         headers=UA, timeout=120,
     )
     ilha = shape(r.json()[0]["geojson"]).intersection(box(*BBOX))
-    ilha = ilha.difference(aguas_osm()).simplify(0.00005)
+    ilha = ilha.difference(aguas_osm())
+    cidade = cidade_3d(ilha)
+    ilha = ilha.simplify(0.00005)
     poligonos = [ilha] if ilha.geom_type == "Polygon" else list(ilha.geoms)
 
     terra = []
@@ -114,6 +211,9 @@ def main() -> None:
         "terra": terra,
         "obras": obras,
     }, ensure_ascii=False), encoding="utf-8")
+    SAIDA_3D.write_text(json.dumps(cidade, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{SAIDA_3D.relative_to(RAIZ)}: {len(cidade['quadras'])} quarteirões, {len(cidade['predios'])} prédios, "
+          f"{len(cidade['pracas'])} praças, {len(cidade['ruas'])} nomes de rua, {SAIDA_3D.stat().st_size // 1024} KB")
     pontos = sum(len(t["externo"]) for t in terra)
     print(f"{SAIDA.relative_to(RAIZ)}: {len(terra)} polígono(s), {pontos} pontos, {len(obras)} obras")
 

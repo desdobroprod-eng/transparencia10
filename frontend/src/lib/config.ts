@@ -16,6 +16,16 @@ export function formatBRL(valor: number): string {
   return (valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
 
+// Valor abreviado para cartões de número: "R$ 1,72 bi", "R$ 290,2 mi", "R$ 54,7 mil".
+export function formatBRLcurto(valor: number): string {
+  const v = Math.abs(valor || 0);
+  const f = (n: number, casas: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  if (v >= 1e9) return `R$ ${f(valor / 1e9, 2)} bi`;
+  if (v >= 1e6) return `R$ ${f(valor / 1e6, 1)} mi`;
+  if (v >= 1e3) return `R$ ${f(valor / 1e3, 1)} mil`;
+  return formatBRL(valor);
+}
+
 export function formatBRLcheio(valor: number): string {
   return (valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }

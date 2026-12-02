@@ -28,51 +28,72 @@ export default function PortaoSenha() {
   }
 
   return (
-    <div className="flex min-h-[75vh] items-center justify-center bg-[#0B0B0C] px-5 py-16 text-[#F7F3EC]">
-      <div className="w-full max-w-md">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <LogoIcon size={56} />
-          <h1 className="mt-5 text-xl font-semibold tracking-tight">
-            Coincidência de nomes — acesso restrito
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#F7F3EC]/60">
-            Esta seção compara nomes de sócios das empresas contratadas com nomes de
-            servidores públicos. Como envolve pessoas físicas e coincidência de nome
-            não confirma identidade, o acesso é restrito. Informe a senha para
-            continuar.
-          </p>
+    <div className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-tinta-950 px-4 py-16 sm:px-6">
+      {/* Textura de azulejo, bem discreta */}
+      <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
+
+      <div className="reveal-rise relative w-full max-w-md">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white shadow-elevado">
+          <div className="faixa-tricolor" aria-hidden />
+
+          <div className="px-6 py-8 sm:px-8 sm:py-10">
+            <div className="flex flex-col items-center text-center">
+              <LogoIcon size={52} />
+              <p className="eyebrow mt-6 flex items-center gap-2">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-ouro-500" aria-hidden />
+                Área com senha
+              </p>
+              <h1 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-tinta-950 sm:text-[1.75rem]">
+                Coincidência de nomes — acesso restrito
+              </h1>
+              <p className="mt-4 text-sm leading-relaxed text-tinta-600">
+                Esta seção compara nomes de sócios das empresas contratadas com nomes de
+                servidores públicos. Como envolve pessoas físicas e coincidência de nome
+                não confirma identidade, o acesso é restrito. Informe a senha para
+                continuar.
+              </p>
+            </div>
+
+            <form onSubmit={enviar} className="mt-8 space-y-4">
+              <div>
+                <label htmlFor="portao-senha" className="rotulo-campo">
+                  Senha de acesso
+                </label>
+                <input
+                  id="portao-senha"
+                  type="password"
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                  placeholder="Digite a senha"
+                  autoFocus
+                  aria-label="Senha de acesso à coincidência de nomes"
+                  aria-invalid={erro}
+                  aria-describedby={erro ? "portao-senha-erro" : undefined}
+                  className="campo !py-3"
+                />
+              </div>
+
+              {erro && (
+                <p
+                  id="portao-senha-erro"
+                  role="alert"
+                  className="rounded-xl border border-carmim-500/30 bg-carmim-50 px-3.5 py-2.5 text-sm text-carmim-700"
+                >
+                  Senha incorreta. Tente novamente.
+                </p>
+              )}
+
+              <button type="submit" disabled={carregando || !senha} className="btn-primario w-full !py-3">
+                {carregando ? "Verificando…" : "Acessar"}
+              </button>
+            </form>
+          </div>
         </div>
 
-        <form onSubmit={enviar} className="space-y-3">
-          <input
-            type="password"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            placeholder="Senha de acesso"
-            autoFocus
-            aria-label="Senha de acesso à coincidência de nomes"
-            className="w-full rounded-lg border border-[#F7F3EC]/15 bg-[#F7F3EC]/5 px-4 py-3 text-[#F7F3EC] placeholder-[#F7F3EC]/40 outline-none transition focus:border-[#E2B100]/70 focus:ring-1 focus:ring-[#E2B100]/40"
-          />
-
-          {erro && (
-            <p className="text-sm text-[#E8998D]" role="alert">
-              Senha incorreta. Tente novamente.
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={carregando || !senha}
-            className="w-full rounded-lg bg-[#C8102E] px-4 py-3 font-semibold text-white transition hover:bg-[#a60d26] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {carregando ? "Verificando…" : "Acessar"}
-          </button>
-        </form>
-
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <Link
             href="/"
-            className="text-sm text-[#F7F3EC]/55 underline-offset-4 transition hover:text-[#F7F3EC] hover:underline"
+            className="text-sm text-tinta-300 underline-offset-4 transition hover:text-white hover:underline"
           >
             ← Voltar ao painel
           </Link>

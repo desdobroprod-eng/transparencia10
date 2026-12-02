@@ -4,122 +4,119 @@ import { NOME_ENTE } from "@/lib/config";
 import type { Cruzamento } from "@/hooks/useDados";
 
 // Card de um cruzamento sócio × servidor.
-// Selo vermelho "NOME IDÊNTICO" (exato) ou cinza "Sobrenomes em comum".
+// Visual neutro de propósito: selo ouro discreto para "nome idêntico",
+// selo papel para "sobrenomes coincidentes". Nunca vermelho.
 export default function CardCruzamento({ c }: { c: Cruzamento }) {
   const exato = c.exato;
   const sobrenomes = (c.sobrenomes_comuns ?? []).filter(Boolean);
   const enteNome = NOME_ENTE[c.ente] ?? c.ente;
 
   return (
-    <div
-      className={`rounded-xl border bg-white p-4 shadow-sm ${
-        exato ? "border-amber-300" : "border-gray-200"
-      }`}
+    <article
+      className={`cartao flex flex-col overflow-hidden ${exato ? "!border-ouro-500/50" : ""}`}
     >
-      {/* Selo de classificação */}
-      <div className="mb-3 flex items-center justify-between gap-2">
-        {exato ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-amber-700 border border-amber-300">
-            Nome idêntico — identidade não verificada
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600 border border-gray-300">
-            Sobrenomes coincidentes — sem vínculo confirmado
-            {sobrenomes.length > 0 && (
-              <span className="font-normal text-gray-500">
-                : {sobrenomes.join(", ")}
-              </span>
-            )}
-          </span>
-        )}
-        <span
-          className="shrink-0 rounded-md bg-gray-50 px-2 py-0.5 text-xs font-mono text-gray-500"
-          title="Grau de similaridade textual entre os nomes"
-        >
-          sim. {Number(c.score ?? 0).toFixed(2)}
-        </span>
-      </div>
-
-      {/* Sócio × Servidor */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
-            Sócio da empresa
-          </p>
-          <p className="text-sm font-semibold text-gray-900">{c.socio || "—"}</p>
-        </div>
-        <span
-          aria-hidden
-          className="hidden text-center text-gray-300 sm:block"
-        >
-          ↔
-        </span>
-        <div className="sm:text-right">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
-            Servidor estadual
-          </p>
-          <p className="text-sm font-semibold text-gray-900">
-            {c.servidor || "—"}
-          </p>
-        </div>
-      </div>
-
-      {/* Empresa + ente */}
-      <div className="mt-3 border-t border-gray-100 pt-3 text-xs text-gray-500">
-        <p>
-          <span className="text-gray-400">Empresa:</span>{" "}
-          <span className="font-medium text-gray-700">
-            {c.fornecedor || "—"}
-          </span>
-          {c.cnpj && (
-            <span className="ml-1 font-mono text-gray-400">· {c.cnpj}</span>
-          )}
-        </p>
-        <p className="mt-0.5">
-          <span className="text-gray-400">Ente / contrato:</span>{" "}
-          <span className="font-medium text-gray-700">{enteNome}</span>
-          {c.contrato && (
-            <span className="ml-1 font-mono text-gray-400">
-              · {c.contrato}
+      <div className="flex-1 p-5 sm:p-6">
+        {/* Selo de classificação + similaridade */}
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          {exato ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ouro-500/50 bg-ouro-50 px-3 py-1 text-xs font-semibold text-tinta-800">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-ouro-500" aria-hidden />
+              Nome idêntico — identidade não verificada
+            </span>
+          ) : (
+            <span className="inline-flex flex-wrap items-center gap-x-1 rounded-2xl border border-tinta-900/10 bg-papel-100 px-3 py-1 text-xs font-medium text-tinta-700">
+              Sobrenomes coincidentes — sem vínculo confirmado
+              {sobrenomes.length > 0 && (
+                <span className="font-normal text-tinta-600">
+                  : {sobrenomes.join(", ")}
+                </span>
+              )}
             </span>
           )}
-        </p>
-        {c.orgao && (
-          <p className="mt-0.5">
-            <span className="text-gray-400">Órgão:</span>{" "}
-            <span className="text-gray-600">{c.orgao}</span>
-          </p>
-        )}
-        {c.cargo && (
-          <p className="mt-0.5">
-            <span className="text-gray-400">Cargo:</span>{" "}
-            <span className="text-gray-600">{c.cargo}</span>
-          </p>
-        )}
+          <span
+            className="numero shrink-0 rounded-full border border-tinta-900/10 bg-white px-2.5 py-1 text-[11px] text-tinta-600"
+            title="Grau de similaridade textual entre os nomes"
+          >
+            sim. {Number(c.score ?? 0).toFixed(2)}
+          </span>
+        </div>
+
+        {/* Sócio × Servidor */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start sm:gap-3">
+          <div className="min-w-0">
+            <p className="eyebrow">Sócio da empresa</p>
+            <p className="mt-1.5 break-words font-display text-lg font-semibold leading-snug text-tinta-950">
+              {c.socio || "—"}
+            </p>
+          </div>
+          <span aria-hidden className="hidden pt-6 text-center text-tinta-300 sm:block">
+            ↔
+          </span>
+          <div className="min-w-0 border-t border-tinta-900/10 pt-4 sm:border-0 sm:pt-0 sm:text-right">
+            <p className="eyebrow">Servidor estadual</p>
+            <p className="mt-1.5 break-words font-display text-lg font-semibold leading-snug text-tinta-950">
+              {c.servidor || "—"}
+            </p>
+          </div>
+        </div>
+
+        {/* Empresa, ente, órgão e cargo */}
+        <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-tinta-900/10 pt-4 text-sm sm:grid-cols-2">
+          <div className="min-w-0">
+            <dt className="text-xs text-tinta-500">Empresa</dt>
+            <dd className="mt-0.5 break-words font-medium text-tinta-900">
+              {c.fornecedor || "—"}
+              {c.cnpj && (
+                <span className="numero mt-0.5 block text-xs font-normal text-tinta-500">{c.cnpj}</span>
+              )}
+            </dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-xs text-tinta-500">Ente / contrato</dt>
+            <dd className="mt-0.5 break-words font-medium text-tinta-900">
+              {enteNome}
+              {c.contrato && (
+                <span className="numero mt-0.5 block text-xs font-normal text-tinta-500">{c.contrato}</span>
+              )}
+            </dd>
+          </div>
+          {c.orgao && (
+            <div className="min-w-0">
+              <dt className="text-xs text-tinta-500">Órgão</dt>
+              <dd className="mt-0.5 break-words text-tinta-700">{c.orgao}</dd>
+            </div>
+          )}
+          {c.cargo && (
+            <div className="min-w-0">
+              <dt className="text-xs text-tinta-500">Cargo</dt>
+              <dd className="mt-0.5 break-words text-tinta-700">{c.cargo}</dd>
+            </div>
+          )}
+        </dl>
+
         {/* Situação do servidor */}
         {c.situacao === "exonerado" ? (
-          <p className="mt-1.5 flex items-center gap-1.5">
-            <span className="rounded bg-gray-200 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600">
-              Ex-servidor
-            </span>
-            <span className="text-gray-400">
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-tinta-600">
+            <span className="chip font-semibold">Ex-servidor</span>
+            <span>
               {c.situacao_fonte
                 ? `— ${c.situacao_fonte}`
                 : "— ato de exoneração localizado no Diário Oficial"}
             </span>
           </p>
         ) : null}
-        {/* Fonte do dado */}
-        <p className="mt-1.5 text-[10px] text-gray-400">
-          Fonte:{" "}
-          {c.fonte || "Portal da Transparência MA (servidores estaduais)"}
-          {c.situacao === "exonerado" && c.situacao_fonte
-            ? ` · ${c.situacao_fonte}`
-            : c.situacao === "ativo" && c.situacao_fonte
-            ? ` · situação confirmada: ${c.situacao_fonte}`
-            : null}
-        </p>
       </div>
-    </div>
+
+      {/* Fonte do dado: sempre visível no pé do cartão */}
+      <p className="border-t border-tinta-900/10 bg-papel-50 px-5 py-3 text-xs leading-relaxed text-tinta-600 sm:px-6">
+        <span className="eyebrow mr-2 !text-cobalto-600">Fonte</span>
+        {c.fonte || "Portal da Transparência MA (servidores estaduais)"}
+        {c.situacao === "exonerado" && c.situacao_fonte
+          ? ` · ${c.situacao_fonte}`
+          : c.situacao === "ativo" && c.situacao_fonte
+          ? ` · situação confirmada: ${c.situacao_fonte}`
+          : null}
+      </p>
+    </article>
   );
 }

@@ -1,12 +1,14 @@
 # Mantém ativo o Supabase do piloto Missão Patrimônio (projeto transparencia-cultural).
-# No plano grátis, o Supabase pausa o projeto após 7 dias sem uso. Este job faz
-# uma leitura pública (a mesma que a página /fiscalize faz) a cada 3 dias.
+# No plano grátis, o Supabase pausa o projeto após 7 dias sem uso. Este job faz,
+# todo dia, uma escrita (função `batimento`) e uma leitura (a mesma da página
+# /fiscalize). A versão anterior, só leitura a cada 3 dias, não impediu a pausa
+# em novembro de 2026.
 # A chave usada é a publicável, que já está no código do site.
 name: Supabase — manter ativo
 
 on:
   schedule:
-    - cron: "0 12 */3 * *"
+    - cron: "0 12 * * *"
   workflow_dispatch:
 
 jobs:
@@ -14,8 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Leitura dos relatos aprovados
+      - name: Escrita de batimento e leitura dos relatos aprovados
         run: |
+          curl -s -o /dev/null -w "batimento HTTP %{http_code}\n" --retry 3 --retry-delay 20 -m 30 \
+            -X POST "https://lnjtrjrfnhpdfempfxjy.supabase.co/rest/v1/rpc/batimento" \
+            -H "apikey: sb_publishable_vBOcu7A1Id6y-wr0qTmMCQ_DKYigqgy" \
+            -H "Authorization: Bearer sb_publishable_vBOcu7A1Id6y-wr0qTmMCQ_DKYigqgy" \
+            -H "Content-Type: application/json" -d '{}'
+
           code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 20 -m 30 \
             -X POST "https://lnjtrjrfnhpdfempfxjy.supabase.co/rest/v1/rpc/visitas_aprovadas" \
             -H "apikey: sb_publishable_vBOcu7A1Id6y-wr0qTmMCQ_DKYigqgy" \

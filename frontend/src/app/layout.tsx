@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="copyright" content="10Dobro Prod" />
         <link rel="canonical" href={BASE_URL} />
       </head>
-      <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+      <body className="flex min-h-screen flex-col">
         <LayoutChrome>{children}</LayoutChrome>
         {/* Google Analytics — 10Dobro Prod (G-B2C408LBPZ) */}
         <Script
