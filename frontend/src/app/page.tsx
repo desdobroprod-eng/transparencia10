@@ -1,26 +1,17 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-  LabelList,
-} from "recharts";
 import { useDados } from "@/hooks/useDados";
-import { ENTES, OBSERVACOES_ENTE, formatBRL, formatBRLcheio } from "@/lib/config";
+import { ENTES, OBSERVACOES_ENTE, formatBRL, formatBRLcurto } from "@/lib/config";
+import Link from "next/link";
 import KpiCard from "@/components/visao/KpiCard";
 
 function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg bg-gray-200 ${className}`} />;
+  return <div className={`animate-pulse rounded-2xl bg-tinta-900/10 ${className}`} />;
 }
 
 export default function VisaoGeralPage() {
-  const { loading, erro, stats, meta, cruzamentos, empresas, emendas, explicacoes, ultimaAtualizacao } = useDados();
+  const { loading, erro, stats, meta, cruzamentos, empresas, emendas, contratos, explicacoes, ultimaAtualizacao } = useDados();
 
   const emendasResumo = useMemo(() => {
     const total = emendas.length;
@@ -43,10 +34,15 @@ export default function VisaoGeralPage() {
     [stats]
   );
 
-  const gastoTotal = useMemo(
-    () => Object.values(stats).reduce((acc, s) => acc + (s?.total_gasto ?? 0), 0),
-    [stats]
+  // Dois números que NÃO se somam: empenhado pelo Estado (tudo o que a
+  // secretaria compromete) e contratos publicados no PNCP (todos os entes).
+  const estado = stats["maranhao_estado"];
+  const empenhadoEstado = estado?.base_gasto === "empenhos_estado_ma" ? estado.total_gasto : 0;
+  const contratadoPncp = useMemo(
+    () => contratos.reduce((acc, c) => acc + (c.valor || 0), 0),
+    [contratos]
   );
+  const maiorGasto = Math.max(1, ...dadosBarras.map((d) => d.gasto));
 
   const dataFmt = ultimaAtualizacao
     ? ultimaAtualizacao.toLocaleDateString("pt-BR", {
@@ -67,12 +63,10 @@ export default function VisaoGeralPage() {
   // ----- Estado de erro -----
   if (erro) {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-6">
-          <h2 className="text-base font-semibold text-red-800">
-            Não foi possível carregar os dados
-          </h2>
-          <p className="mt-1 text-sm text-red-700">{erro}</p>
+      <section className="pagina">
+        <div className="rounded-2xl border border-carmim-500/30 bg-carmim-50 p-6">
+          <h2 className="font-display text-lg font-semibold text-carmim-700">Não foi possível carregar os dados</h2>
+          <p className="mt-1 text-sm text-carmim-700">{erro}</p>
         </div>
       </section>
     );
@@ -81,203 +75,235 @@ export default function VisaoGeralPage() {
   // ----- Estado de carregamento -----
   if (loading) {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <Skeleton className="h-7 w-48" />
-        <Skeleton className="mt-2 h-4 w-80" />
-        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-28" />
-          ))}
+      <>
+        <div className="bg-tinta-950 pb-28 pt-12">
+          <div className="mx-auto max-w-pagina px-4 sm:px-6">
+            <Skeleton className="h-4 w-40 !bg-white/10" />
+            <Skeleton className="mt-4 h-14 w-full max-w-2xl !bg-white/10" />
+            <Skeleton className="mt-4 h-5 w-96 max-w-full !bg-white/10" />
+          </div>
         </div>
-        <Skeleton className="mt-8 h-72 w-full" />
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-24" />
-          ))}
-        </div>
-      </section>
+        <section className="mx-auto -mt-20 max-w-pagina px-4 sm:px-6">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-32 !bg-white" />
+            ))}
+          </div>
+          <Skeleton className="mt-8 h-80 w-full" />
+        </section>
+      </>
     );
   }
 
-
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8">
-      {/* Cabeçalho */}
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Visão Geral</h1>
-          <p className="mt-1 text-sm text-gray-600">
-            Gastos com cultura nas secretarias do Maranhão
+    <>
+      {/* Abertura */}
+      <div className="relative overflow-hidden bg-tinta-950 pb-32 pt-12 text-papel-100 sm:pt-16">
+        <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden />
+        <div
+          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #C8102E 0%, transparent 65%)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-pagina px-4 sm:px-6">
+          <p className="eyebrow reveal-rise flex items-center gap-2 !text-ouro-300">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-ouro-500" aria-hidden />
+            Dinheiro público da cultura · Maranhão
           </p>
-          <p className="mt-1 text-xs text-gray-400">
+          <h1 className="reveal-rise-1 mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
+            Para onde vai o dinheiro <span className="italic text-ouro-300">da cultura</span>.
+          </h1>
+          <p className="reveal-rise-2 mt-5 max-w-2xl text-base leading-relaxed text-tinta-300 sm:text-lg">
+            Contratos, empresas e emendas do Estado e de cinco prefeituras, reunidos de fontes
+            oficiais. Cada número tem link para o documento de origem.
+          </p>
+          <div className="reveal-rise-3 mt-7 flex flex-wrap items-center gap-3">
+            <Link href="/contratos" className="btn-primario">Ver os contratos →</Link>
+            <Link href="/fiscalize" className="btn bg-ouro-500 text-tinta-950 hover:-translate-y-0.5 hover:bg-ouro-300">
+              ◆ Fiscalizar uma obra
+            </Link>
+            <Link href="/inicio" className="btn border border-white/20 text-white hover:border-white/50">
+              Sobre o portal
+            </Link>
+          </div>
+          <p className="mt-7 font-mono text-xs text-tinta-400">
             {inicioFmt ? <>Período coletado: {inicioFmt} a {dataFmt}</> : <>Atualizado em {dataFmt}</>}
           </p>
         </div>
-        <a
-          href="/transparencia10/inicio"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#C8102E] px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-[#a30d26]"
-        >
-          <span>🏛️</span> Sobre o portal
-        </a>
-      </header>
-
-      {/* KPI cards */}
-      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <KpiCard rotulo="Gasto total" valor={formatBRL(gastoTotal)} detalhe="Soma dos entes" />
-        <KpiCard
-          rotulo="Total de contratos"
-          valor={(meta?.total_contratos ?? 0).toLocaleString("pt-BR")}
-        />
-        <KpiCard
-          rotulo="Fornecedores"
-          valor={empresas.length.toLocaleString("pt-BR")}
-        />
-        <KpiCard
-          rotulo="Nomes de sócios iguais a servidores"
-          valor={(meta?.total_cruzamentos ?? cruzamentos.length).toLocaleString("pt-BR")}
-        />
       </div>
 
-      {/* Destaque — emendas parlamentares para a cultura */}
-      {emendasResumo.total > 0 && (
-        <a
-          href="/transparencia10/emendas"
-          className="mt-4 flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
-              Novo · Emendas parlamentares para a cultura
-            </p>
-            <p className="mt-1 text-sm text-gray-600">
-              <strong className="text-gray-900">{emendasResumo.total.toLocaleString("pt-BR")}</strong>{" "}
-              emendas ({formatBRL(emendasResumo.valor)} empenhados) —{" "}
-              <strong className="text-orange-700">{emendasResumo.fornecedor}</strong> com emenda e contrato público no mesmo CNPJ.
+      <section className="mx-auto max-w-pagina px-4 pb-8 sm:px-6">
+        {/* Números-chave */}
+        <div className="relative -mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <KpiCard
+            rotulo="Contratos publicados"
+            valor={<span title={formatBRL(contratadoPncp)}>{formatBRLcurto(contratadoPncp)}</span>}
+            detalhe={`${(meta?.total_contratos ?? contratos.length).toLocaleString("pt-BR")} contratos no PNCP, todos os entes`}
+          />
+          <KpiCard
+            rotulo="Empenhado pelo Estado"
+            cor="cobalto"
+            valor={empenhadoEstado ? <span title={formatBRL(empenhadoEstado)}>{formatBRLcurto(empenhadoEstado)}</span> : "—"}
+            detalhe="Secretaria de Cultura e FUNDECMA. Inclui pessoal, convênios, editais e eventos."
+          />
+          <KpiCard
+            rotulo="Fornecedores"
+            cor="ouro"
+            valor={empresas.length.toLocaleString("pt-BR")}
+            detalhe="Cada um com ficha própria"
+          />
+          <KpiCard
+            rotulo="Emendas para a cultura"
+            valor={emendasResumo.total.toLocaleString("pt-BR")}
+            detalhe={`${formatBRLcurto(emendasResumo.valor)} empenhados`}
+          />
+        </div>
+
+        <p className="nota mt-4">
+          <strong>Por que dois valores?</strong> O Estado publica poucos contratos no PNCP, mas empenha
+          muito mais em cultura, porque o empenho inclui pessoal, convênios, editais, patrocínios e
+          eventos. Os dois números medem coisas diferentes e não devem ser somados.{" "}
+          <a href="https://www.transparencia.ma.gov.br" target="_blank" rel="noopener noreferrer" className="link-fonte">
+            Fonte dos empenhos: Portal da Transparência do MA ↗
+          </a>
+        </p>
+
+        {/* Gasto por ente */}
+        <div className="cartao mt-10 p-6 sm:p-8">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow">Por ente</p>
+              <h2 className="titulo-secao mt-2">Quanto cada um gastou</h2>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-tinta-500 sm:text-right">
+              Estado: valor empenhado. Prefeituras: soma dos contratos publicados no PNCP.
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white">
-            Ver emendas →
-          </span>
-        </a>
-      )}
-
-      {/* Gráfico de barras — gasto por ente */}
-      <div className="mt-8 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 className="text-base font-semibold text-gray-900">Gasto por ente</h2>
-          <p className="text-xs text-gray-400">
-            O Estado concentra valores em escala bilionária; municípios na casa dos milhões.
-          </p>
-        </div>
-        <div className="mt-4" style={{ width: "100%", height: 300 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={dadosBarras}
-              layout="vertical"
-              margin={{ top: 8, right: 96, bottom: 8, left: 8 }}
-            >
-              <XAxis type="number" hide />
-              <YAxis
-                type="category"
-                dataKey="nome"
-                width={110}
-                tick={{ fontSize: 12, fill: "#374151" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                formatter={(v) => [formatBRLcheio(Number(v)), "Gasto"]}
-                cursor={{ fill: "rgba(0,0,0,0.04)" }}
-              />
-              <Bar dataKey="gasto" radius={[0, 4, 4, 0]} barSize={22}>
-                {dadosBarras.map((d) => (
-                  <Cell key={d.chave} fill="#C8102E" />
-                ))}
-                <LabelList
-                  dataKey="gasto"
-                  position="right"
-                  formatter={(v) => formatBRL(Number(v))}
-                  style={{ fontSize: 11, fill: "#4b5563" }}
-                />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Contratos por ente */}
-      <div className="mt-8">
-        <h2 className="text-base font-semibold text-gray-900">Contratos por ente</h2>
-        <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-          {dadosBarras.map((d) => (
-            <a
-              key={d.chave}
-              href={`/transparencia10/contratos`}
-              className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-[#C8102E]"
-            >
-              <div className="text-sm font-semibold text-gray-900">{d.nome}</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-gray-900">
-                {d.contratos.toLocaleString("pt-BR")}
-              </div>
-              <div className="text-xs text-gray-500">contratos · {formatBRL(d.gasto)}</div>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Observações de cobertura por ente */}
-      {ENTES.some((e) => OBSERVACOES_ENTE[e.chave]) && (
-        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <h2 className="text-sm font-semibold text-amber-900">Observação sobre os dados</h2>
-          <ul className="mt-2 space-y-2">
-            {ENTES.map((e) =>
-              OBSERVACOES_ENTE[e.chave] ? (
-                <li key={e.chave} className="text-sm leading-snug text-amber-900">
-                  <strong className="font-semibold">{e.curto}:</strong>{" "}
-                  {OBSERVACOES_ENTE[e.chave]}
+          <ul className="mt-8 space-y-5">
+            {dadosBarras.map((d) => {
+              const ehEstado = d.chave === "maranhao_estado";
+              return (
+                <li key={d.chave}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-sm font-semibold text-tinta-900">
+                      {d.nome}
+                      <span className="ml-2 font-mono text-[11px] font-normal text-tinta-400">
+                        {d.contratos.toLocaleString("pt-BR")} contratos
+                      </span>
+                    </span>
+                    <span className="numero text-sm font-semibold text-tinta-950">
+                      {d.gasto > 0 ? formatBRL(d.gasto) : "sem dados no PNCP"}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-tinta-900/5">
+                    <div
+                      className={`h-full rounded-full ${ehEstado ? "bg-cobalto-500" : "bg-carmim-500"}`}
+                      style={{ width: `${d.gasto > 0 ? Math.max(0.6, (d.gasto / maiorGasto) * 100) : 0}%` }}
+                    />
+                  </div>
                 </li>
-              ) : null
-            )}
+              );
+            })}
           </ul>
         </div>
-      )}
 
-      {/* Entenda os números (explicação em linguagem simples por ente) */}
-      {explicacoes?.entes && (
-        <div className="mt-8 rounded-xl border border-blue-200 bg-blue-50 p-5">
-          <h2 className="flex items-center gap-1.5 text-base font-semibold text-blue-900">
-            <span aria-hidden>💬</span> Entenda em linguagem simples
-          </h2>
-          <ul className="mt-3 space-y-2.5">
-            {ENTES.map((e) =>
-              explicacoes.entes[e.chave] ? (
-                <li key={e.chave} className="text-sm leading-snug text-blue-900">
-                  <strong className="font-semibold">{e.curto}:</strong>{" "}
-                  {explicacoes.entes[e.chave]}
-                </li>
-              ) : null
-            )}
-          </ul>
-          {explicacoes.fonte_ia && (
-            <p className="mt-3 text-xs text-blue-700/70">
-              Explicações geradas automaticamente a partir dos dados oficiais.
+        {/* Observações de cobertura por ente */}
+        {ENTES.some((e) => OBSERVACOES_ENTE[e.chave]) && (
+          <div className="aviso mt-4">
+            <h2 className="font-semibold text-tinta-950">Observação sobre os dados</h2>
+            <ul className="mt-2 space-y-2">
+              {ENTES.map((e) =>
+                OBSERVACOES_ENTE[e.chave] ? (
+                  <li key={e.chave}>
+                    <strong className="font-semibold">{e.curto}:</strong> {OBSERVACOES_ENTE[e.chave]}
+                  </li>
+                ) : null
+              )}
+            </ul>
+          </div>
+        )}
+
+        {/* Caminhos */}
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <Link href="/emendas" className="cartao group p-6 transition hover:-translate-y-1 hover:shadow-elevado">
+            <p className="eyebrow">Emendas parlamentares</p>
+            <p className="numero mt-3 text-3xl font-semibold text-tinta-950">{emendasResumo.total.toLocaleString("pt-BR")}</p>
+            <p className="mt-2 text-sm leading-relaxed text-tinta-600">
+              {formatBRL(emendasResumo.valor)} empenhados.{" "}
+              <strong className="text-tinta-900">{emendasResumo.fornecedor}</strong> beneficiários também
+              têm contrato público no mesmo CNPJ.
             </p>
-          )}
+            <p className="mt-4 text-sm font-semibold text-carmim-500 group-hover:underline">Ver emendas →</p>
+          </Link>
+          <Link href="/empresas" className="cartao group p-6 transition hover:-translate-y-1 hover:shadow-elevado">
+            <p className="eyebrow">Fichas de fornecedores</p>
+            <p className="numero mt-3 text-3xl font-semibold text-tinta-950">{empresas.length.toLocaleString("pt-BR")}</p>
+            <p className="mt-2 text-sm leading-relaxed text-tinta-600">
+              Dados da Receita, sócios e dirigentes, sanções na CGU, contratos e emendas de cada empresa.
+            </p>
+            <p className="mt-4 text-sm font-semibold text-carmim-500 group-hover:underline">Ver empresas →</p>
+          </Link>
+          <Link href="/cruzamentos" className="cartao group p-6 transition hover:-translate-y-1 hover:shadow-elevado">
+            <p className="eyebrow">Coincidências de nomes · acesso com senha</p>
+            <p className="numero mt-3 text-3xl font-semibold text-tinta-950">
+              {(meta?.total_cruzamentos ?? cruzamentos.length).toLocaleString("pt-BR")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-tinta-600">
+              Sócios de fornecedores com nome igual ao de servidores públicos, com a fonte de cada registro.
+            </p>
+            <p className="mt-4 text-sm font-semibold text-carmim-500 group-hover:underline">Abrir →</p>
+          </Link>
         </div>
-      )}
 
-      <a
-        href="/transparencia10/cruzamentos"
-        className="mt-8 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-[#C8102E]"
-      >
-        <div>
-          <h2 className="text-base font-semibold text-gray-900">Coincidências de nomes</h2>
-          <p className="mt-1 text-sm text-gray-600">
-            Sócios de fornecedores com nome igual ao de servidores públicos, com a
-            fonte de cada registro. Acesso com senha.
-          </p>
-        </div>
-        <span className="shrink-0 text-sm font-medium text-blue-700">Abrir →</span>
-      </a>
-    </section>
+        {/* Missão Patrimônio */}
+        <Link
+          href="/fiscalize"
+          className="group relative mt-4 block overflow-hidden rounded-2xl bg-tinta-950 p-8 text-papel-100 transition hover:shadow-elevado sm:p-10"
+        >
+          <div className="azulejo pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden />
+          <div
+            className="pointer-events-none absolute -bottom-32 right-0 h-80 w-80 rounded-full opacity-40 blur-3xl"
+            style={{ background: "radial-gradient(circle, #E2B100 0%, transparent 65%)" }}
+            aria-hidden
+          />
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="eyebrow !text-ouro-300">◆ Piloto · fiscalização cidadã</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Missão Patrimônio
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-tinta-300 sm:text-base">
+                As obras de patrimônio contratadas aparecem no mapa 3D do Centro Histórico de São Luís.
+                Vá até uma delas, registre o que encontrou e some pontos.
+              </p>
+            </div>
+            <span className="btn shrink-0 bg-ouro-500 text-tinta-950 group-hover:bg-ouro-300">Abrir o mapa →</span>
+          </div>
+        </Link>
+
+        {/* Entenda os números */}
+        {explicacoes?.entes && (
+          <div className="cartao-plano mt-10 p-6 sm:p-8">
+            <p className="eyebrow">Em linguagem simples</p>
+            <h2 className="titulo-secao mt-2">Entenda os números</h2>
+            <ul className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
+              {ENTES.map((e) =>
+                explicacoes.entes[e.chave] ? (
+                  <li key={e.chave} className="border-l-2 border-carmim-500/40 pl-4 text-sm leading-relaxed text-tinta-700">
+                    <strong className="block font-semibold text-tinta-950">{e.curto}</strong>
+                    {explicacoes.entes[e.chave]}
+                  </li>
+                ) : null
+              )}
+            </ul>
+            {explicacoes.fonte_ia && (
+              <p className="mt-5 text-xs text-tinta-500">
+                Explicações geradas automaticamente a partir dos dados oficiais.
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+    </>
   );
 }
