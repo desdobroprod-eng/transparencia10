@@ -1,9 +1,9 @@
 {
-  "ultima_coleta": "2026-11-30T22:49:22.783364+00:00",
+  "ultima_coleta": "2026-12-04T07:54:39.148006+00:00",
   "total_registros": 1095,
   "fonte": "PNCP · SICONFI/Tesouro · Portal da Transparência · Receita Federal",
-  "timestamp_inicio": "2026-11-30T22:03:09.379306+00:00",
-  "timestamp_fim": "2026-11-30T22:49:22.783364+00:00",
+  "timestamp_inicio": "2026-12-04T06:56:36.711624+00:00",
+  "timestamp_fim": "2026-12-04T07:54:39.148006+00:00",
   "total_contratos": 1095,
   "total_alertas": 151,
   "total_cruzamentos": 60,
@@ -23,11 +23,11 @@
     "pinheiro": 19055296.32
   },
   "alertas_por_categoria": {
-    "financeiro": 91,
+    "financeiro": 0,
     "conflito_interesse": 0,
     "nepotismo": 60
   },
-  "total_emendas_cultura": 346,
+  "total_emendas_cultura": 345,
   "valor_emendas_cultura": 122805905.1,
   "entes_processados": [
     "maranhao_estado",
