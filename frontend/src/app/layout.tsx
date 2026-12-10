@@ -41,7 +41,7 @@ export const metadata: Metadata = {
       "Contratos, fornecedores e emendas parlamentares da cultura no Maranhão, com a fonte de cada dado.",
     images: [
       {
-        url: `${BASE_URL}/og-image.png`,
+        url: `${BASE_URL}/og-transparencia-cultural.jpg`,
         width: 1200,
         height: 630,
         alt: "Portal Transparência Cultural do Brasil",
@@ -54,15 +54,16 @@ export const metadata: Metadata = {
     description:
       "Fiscalização cidadã dos gastos com cultura no Maranhão. Dados abertos: contratos, fornecedores e emendas.",
     creator: "@benhurreal",
-    images: [`${BASE_URL}/og-image.png`],
+    images: [`${BASE_URL}/og-transparencia-cultural.jpg`],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
+  // "./" faz cada página apontar para o próprio endereço (antes todas apontavam para a home).
   alternates: {
-    canonical: BASE_URL,
+    canonical: "./",
   },
 };
 
@@ -75,7 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="author" content="Ben-Hur Real Figueiró — 10Dobro Prod" />
         <meta name="copyright" content="10Dobro Prod" />
-        <link rel="canonical" href={BASE_URL} />
       </head>
       <body className="flex min-h-screen flex-col">
         <LayoutChrome>{children}</LayoutChrome>
