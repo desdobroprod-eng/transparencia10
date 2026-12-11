@@ -1,5 +1,26 @@
 [
   {
+    "id": "06307102000130-2-001462/2026",
+    "ente": "sao_luis",
+    "fornecedor": "SOLUCCI DISTRIBUIDORA E SERVICOS LTDA",
+    "cnpj": "28742388000115",
+    "objeto": "AQUISIÇÃO DE MATERIAIS DE CONSUMO (LIMPEZA, EXPEDIENTE E OUTROS), DESTINADOS AO ATENDIMENTO DAS NECESSIDADES DA SECRETARIA MUNICIPAL DE TURISMO – SETUR E DO MUSEU DE GASTRONOMIA MARANHENSE.",
+    "valor": 38733.26,
+    "modalidade": "Contrato (termo inicial)",
+    "score_risco": 0,
+    "data_publicacao": "2026-12-07T17:29:19",
+    "ano": 2026,
+    "unidade": "Secretaria Municipal de Turismo",
+    "razao_social": "SOLUCCI DISTRIBUIDORA & SERVICOS LTDA",
+    "capital_social": 100000.0,
+    "porte": "EMPRESA DE PEQUENO PORTE",
+    "mei": false,
+    "abertura": "2017-09-27",
+    "situacao": "ATIVA",
+    "retificacoes": 0,
+    "area_cultura": true
+  },
+  {
     "id": "06307102000130-2-001447/2026",
     "ente": "sao_luis",
     "fornecedor": "INSTITUTO SOCIAL E CULTURAL DA CIDADE OPERARIA - ISCCO",
