@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "2026-12-14T11:21:12.176787+00:00",
+  "ultima_atualizacao": "2026-12-15T07:13:40.559684+00:00",
   "stats": {
     "maranhao_estado": {
       "total_gasto": 1726515121.13,
@@ -16,8 +16,8 @@
       "base_gasto": "contratos_pncp"
     },
     "raposa": {
-      "total_gasto": 7562331.43,
-      "total_contratos": 23,
+      "total_gasto": 6857431.43,
+      "total_contratos": 14,
       "total_alertas": 1,
       "nivel_risco": "atencao",
       "base_gasto": "contratos_pncp"
@@ -37,10 +37,10 @@
       "base_gasto": "contratos_pncp"
     },
     "pinheiro": {
-      "total_gasto": 17839913.82,
-      "total_contratos": 17,
+      "total_gasto": 9652889.77,
+      "total_contratos": 9,
       "total_alertas": 7,
-      "nivel_risco": "atencao",
+      "nivel_risco": "critico",
       "base_gasto": "contratos_pncp"
     }
   }
