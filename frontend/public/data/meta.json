@@ -1,13 +1,13 @@
 {
-  "ultima_coleta": "2026-12-17T16:04:48.173445+00:00",
-  "total_registros": 1117,
+  "ultima_coleta": "2026-12-21T11:35:51.927042+00:00",
+  "total_registros": 1119,
   "fonte": "PNCP · SICONFI/Tesouro · Portal da Transparência · Receita Federal",
-  "timestamp_inicio": "2026-12-17T15:39:05.067327+00:00",
-  "timestamp_fim": "2026-12-17T16:04:48.173445+00:00",
-  "total_contratos": 1117,
+  "timestamp_inicio": "2026-12-21T11:00:06.063495+00:00",
+  "timestamp_fim": "2026-12-21T11:35:51.927042+00:00",
+  "total_contratos": 1119,
   "total_alertas": 152,
   "total_cruzamentos": 60,
-  "total_fornecedores": 471,
+  "total_fornecedores": 472,
   "contratos_excluidos": [
     {
       "id": "06307102000130-2-000087/2024",
@@ -27,8 +27,8 @@
     "conflito_interesse": 0,
     "nepotismo": 60
   },
-  "total_emendas_cultura": 0,
-  "valor_emendas_cultura": 0,
+  "total_emendas_cultura": 365,
+  "valor_emendas_cultura": 125555905.1,
   "entes_processados": [
     "maranhao_estado",
     "sao_luis",
