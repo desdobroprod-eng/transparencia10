@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "2026-12-21T11:35:51.927042+00:00",
+  "ultima_atualizacao": "2026-12-24T16:57:42.235060+00:00",
   "stats": {
     "maranhao_estado": {
       "total_gasto": 1729242084.51,
@@ -9,9 +9,9 @@
       "base_gasto": "empenhos_estado_ma"
     },
     "sao_luis": {
-      "total_gasto": 197773934.43,
-      "total_contratos": 662,
-      "total_alertas": 55,
+      "total_gasto": 199227058.11,
+      "total_contratos": 668,
+      "total_alertas": 56,
       "nivel_risco": "critico",
       "base_gasto": "contratos_pncp"
     },
