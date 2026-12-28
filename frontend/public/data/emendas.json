@@ -6627,13 +6627,8 @@
     }
   ],
   "stats": {
-    "total": 368,
-    "estaduais": 367,
-    "federais": 1,
-    "com_cnpj_favorecido": 345,
-    "valor_empenhado": 125555905.1,
-    "valor_pago": 123655905.1,
-    "atualizado_em": "2026-12-28T11:46:19.156136+00:00",
+    "total": 0,
+    "indisponivel": true,
     "favorecido_tambem_fornecedor": 70
   }
 }
