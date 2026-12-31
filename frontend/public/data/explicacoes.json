@@ -1,10 +1,10 @@
 {
   "entes": {
     "maranhao_estado": "Estado do Maranhão (Secretaria de Cultura) aparece com R$ 1.732.903.479,21 em gastos de cultura e 415 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
-    "sao_luis": "Prefeitura de São Luís aparece com R$ 199.227.058,11 em gastos de cultura e 668 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
+    "sao_luis": "Prefeitura de São Luís aparece com R$ 202.230.058,11 em gastos de cultura e 676 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "raposa": "Prefeitura de Raposa aparece com R$ 7.562.331,43 em gastos de cultura e 23 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "sao_jose_ribamar": "Prefeitura de São José de Ribamar aparece com R$ 0,00 em execução de cultura nos dados públicos (sem contratos individuais publicados no período). Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
-    "paco_lumiar": "Prefeitura de Paço do Lumiar aparece com R$ 71.220,00 em gastos de cultura e 2 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
+    "paco_lumiar": "Prefeitura de Paço do Lumiar aparece com R$ 2.121.220,00 em gastos de cultura e 6 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto.",
     "pinheiro": "pinheiro aparece com R$ 17.839.913,82 em gastos de cultura e 17 contrato(s) nos dados públicos. Os números vêm de fontes oficiais e servem para acompanhar o gasto."
   },
   "regras": {
@@ -21,6 +21,18 @@
     "CONTRATO_SEM_LICITACAO": "Contrato por dispensa/inexigibilidade acima do teto — situação que exige justificativa."
   },
   "contratos": {
+    "06307102000130-2-001540/2026": "Contrato de R$ 175.000,00 com ASS REC BENEF E CULTURAL ESCOLA DE SAMBA TUR MANGUEIRA. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06307102000130-2-001539/2026": "Contrato de R$ 175.000,00 com SOCIEDADE RECREATIVA UNIDOS DE FATIMA. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06307102000130-2-001538/2026": "Contrato de R$ 175.000,00 com SOC RECREATIVA CULTURAL ESCOLA DE SAMBA TURMA DO QUINTO. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06307102000130-2-001537/2026": "Contrato de R$ 175.000,00 com GREMIO RECREATIVO ESCOLA DE SAMBA IMPERIO SERRANO. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06307102000130-2-001536/2026": "Contrato de R$ 175.000,00 com GREMIO RECREATIVO ESCOLA DE SAMBA FLOR DO SAMBA. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06307102000130-2-001535/2026": "Contrato de R$ 175.000,00 com SOCIEDADE RECREATIVA FAVELA DO SAMBA. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA PARA 05 APRESENTAÇÕES NO CA…",
+    "06307102000130-2-001534/2026": "Contrato de R$ 1.008.000,00 com INSTITUTO MARANHENSE DE ATENCAO E PROTECAO SOCIAL. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA (SECULT) E INSTITUTO MARANH…",
+    "06307102000130-2-001533/2026": "Contrato de R$ 945.000,00 com INSTITUTO MARANHENSE DE ATENCAO E PROTECAO SOCIAL. Objeto: CONTRATAÇÃO POR INEXIGIBILIDADE DE ATRAÇÃO ARTÍSTICA PARA ATENDER A DEMANDA DESTA SECRETARIA QUE ENTRE SI CELEBRAM A SEC…",
+    "06003636000173-2-000183/2026": "Contrato de R$ 350.000,00 com FAROL MUSICAL PRODUTORA LTDA. Objeto: Contratação de apresentação artística do cantor Pe. Fábio de Melo, a ser realizada no dia 10 de janeiro de 2027, às 21h3…",
+    "06003636000173-2-000182/2026": "Contrato de R$ 350.000,00 com CRIATIVE AGENCIAMENTO LTDA. Objeto: Contratação de show artístico da cantora Aline Barros em comemoração aos 66 anos de emancipação político-administrativa …",
+    "06003636000173-2-000181/2026": "Contrato de R$ 750.000,00 com ALIC PARTICIPACOES E ENTRETENIMENTOS LTDA. Objeto: Contratação de apresentação artística do cantor Xand Avião, a ser realizada no dia 14 de janeiro de 2027, à 1h, com dura…",
+    "06003636000173-2-000180/2026": "Contrato de R$ 600.000,00 com REY VAQUEIRO PRODUCOES ARTISTICAS LTDA. Objeto: Contratação de apresentação artística do cantor Rey Vaqueiro, a ser realizada no dia 13 de janeiro de 2027, às 23h, com …",
     "06307102000130-2-001520/2026": "Contrato de R$ 6.000,00 com LABORATORIO DE EXPRESSOES ARTISTICAS. Objeto: Serviço de contratação para  atração artística BALAIO DE ROSAS de cunho cultural, destinados aos eventos promovidos e/ou…",
     "06307102000130-2-001519/2026": "Contrato de R$ 96.000,00 com 60.629.341-CARLOS EDUARDO DOS SANTOS ARAÚJO. Objeto: Serviço de contratação para atrações  artísticas locais para o Toque de Consciência de São Luís/2026.",
     "06307102000130-2-001515/2026": "Contrato de R$ 60.000,00 com INOVAR SERVICOS E EVENTOS LTDA. Objeto: Serviço de contratação da atração artística da cantora PAULINHA BARBOSA, para o REVEILLON de São Luis/ 2027.",
@@ -1154,11 +1166,11 @@
     "31617831000130": "WB SOLUCOES E ENGENHARIA LTDA recebeu R$ 6.632.889,77 em 1 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 3.000.000,00.",
     "04175202000125": "S&W SOLUCOES LTDA recebeu R$ 6.015.123,99 em 64 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
     "02668222000102": "M J P HELAL recebeu R$ 5.937.831,34 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 2.000.000,00.",
+    "45142316000156": "INSTITUTO MARANHENSE DE ATENCAO E PROTECAO SOCIAL recebeu R$ 5.673.600,00 em 3 contrato(s) de cultura.",
     "04450493000112": "L D M CONSTRUCOES LTDA recebeu R$ 4.981.000,00 em 1 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 1.500.000,00.",
     "21363253000108": "BALADA EVENTOS E PRODUCOES LTDA recebeu R$ 4.300.000,00 em 3 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
-    "45142316000156": "INSTITUTO MARANHENSE DE ATENCAO E PROTECAO SOCIAL recebeu R$ 3.720.600,00 em 1 contrato(s) de cultura.",
+    "21488092000170": "REY VAQUEIRO PRODUCOES ARTISTICAS LTDA recebeu R$ 4.150.000,00 em 7 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
     "17490177000116": "Z N E C PRODUCOES ARTISTICAS LTDA recebeu R$ 3.608.000,00 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
-    "21488092000170": "REY VAQUEIRO PRODUCOES ARTISTICAS LTDA recebeu R$ 3.550.000,00 em 6 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
     "23626845000192": "ULTRA PROMOCOES E EVENTOS LTDA recebeu R$ 3.250.000,00 em 5 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 99.800,00.",
     "37802129000123": "MARANHAO EVENTOS E SERVICOS LTDA recebeu R$ 3.204.393,16 em 1 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 1.000.000,00.",
     "45524496000130": "P M L DOS SANTOS recebeu R$ 2.707.000,00 em 23 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 150.000,00.",
@@ -1187,6 +1199,7 @@
     "02650833000476": "POLO SEGURANCA ESPECIALIZADA LTDA recebeu R$ 1.457.775,84 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 26.000.000,00.",
     "23674205000158": "S. M. EVENTOS MUSICAIS LTDA recebeu R$ 1.440.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 10.000,00.",
     "25321806000102": "FAZMIDIA PUBLICIDADE E EVENTOS LTDA recebeu R$ 1.380.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 1.000.000,00.",
+    "28791264000120": "ALIC PARTICIPACOES E ENTRETENIMENTOS LTDA recebeu R$ 1.350.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
     "10701364000152": "ELETRICO EMPREENDIMENTOS ARTISTICOS LTDA recebeu R$ 1.350.000,00 em 3 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 10.000,00.",
     "27260408000159": "SOL PRODUCAO E ADMINISTRACAO ARTISTICA LTDA recebeu R$ 1.300.000,00 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 50.000,00.",
     "27687755000162": "ACAUA PRODUTORA LIMITADA recebeu R$ 1.280.000,00 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 20.000,00.",
@@ -1196,8 +1209,7 @@
     "05843634000120": "ZP CRIACOES ARTISTICAS LTDA recebeu R$ 1.210.000,00 em 6 contrato(s) de cultura.",
     "30807771000156": "HENRY FREITAS PRODUCOES ARTISTICAS LTDA recebeu R$ 1.200.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 100.000,00.",
     "55949416000142": "A B PROMOCOES E PRODUCOES ARTISTICAS E GRAVADORA LTDA recebeu R$ 1.190.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 93.700,00.",
-    "43202769000103": "TA SHOWS LTDA recebeu R$ 1.130.000,00 em 2 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 20.000,00.",
-    "48460426000154": "OK PROMO LTDA recebeu R$ 1.120.000,00 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 30.000,00."
+    "63712077000104": "CRIATIVE AGENCIAMENTO LTDA recebeu R$ 1.150.000,00 em 4 contrato(s) de cultura. Capital social declarado na Receita Federal: R$ 500.000,00."
   },
   "fonte_ia": "qwen3.5:2b"
 }

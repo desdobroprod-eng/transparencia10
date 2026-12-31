@@ -1,13 +1,13 @@
 {
-  "ultima_coleta": "2026-12-28T20:39:59.421346+00:00",
-  "total_registros": 1125,
+  "ultima_coleta": "2026-12-31T17:37:35.098460+00:00",
+  "total_registros": 1137,
   "fonte": "PNCP · SICONFI/Tesouro · Portal da Transparência · Receita Federal",
-  "timestamp_inicio": "2026-12-28T19:49:45.866132+00:00",
-  "timestamp_fim": "2026-12-28T20:39:59.421346+00:00",
-  "total_contratos": 1125,
-  "total_alertas": 153,
+  "timestamp_inicio": "2026-12-31T16:59:50.544367+00:00",
+  "timestamp_fim": "2026-12-31T17:37:35.098460+00:00",
+  "total_contratos": 1137,
+  "total_alertas": 154,
   "total_cruzamentos": 60,
-  "total_fornecedores": 473,
+  "total_fornecedores": 475,
   "contratos_excluidos": [
     {
       "id": "06307102000130-2-000087/2024",
@@ -23,7 +23,7 @@
     "pinheiro": 19055296.32
   },
   "alertas_por_categoria": {
-    "financeiro": 93,
+    "financeiro": 94,
     "conflito_interesse": 0,
     "nepotismo": 60
   },

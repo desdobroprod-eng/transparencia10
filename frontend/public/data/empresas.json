@@ -9886,6 +9886,42 @@
     ],
     "sancoes": []
   },
+  "05767835000195": {
+    "razao_social": "SOCIEDADE RECREATIVA FAVELA DO SAMBA",
+    "abertura": "1979-12-03",
+    "situacao": "ATIVA",
+    "natureza_juridica": "Associacao Privada",
+    "porte": "DEMAIS",
+    "mei": false,
+    "capital_social": 0.0,
+    "cnae": "Atividades de organizações associativas ligadas à cultura e à arte",
+    "socios": [
+      {
+        "nome": "EUCLIDES BARBOSA MOREIRA NETO",
+        "qualificacao": "Presidente",
+        "desde": "2019-09-27"
+      }
+    ],
+    "sancoes": []
+  },
+  "06767792000100": {
+    "razao_social": "ASS REC BENEF E CULTURAL ESCOLA DE SAMBA TUR MANGUEIRA",
+    "abertura": "1981-09-09",
+    "situacao": "ATIVA",
+    "natureza_juridica": "Associacao Privada",
+    "porte": "DEMAIS",
+    "mei": false,
+    "capital_social": 0.0,
+    "cnae": "Atividades de associações de defesa de direitos sociais",
+    "socios": [
+      {
+        "nome": "ITAMILSON PEREIRA CORREA LIMA",
+        "qualificacao": "Presidente",
+        "desde": "2015-08-27"
+      }
+    ],
+    "sancoes": []
+  },
   "26732091000143": {
     "razao_social": "RAYLANE CHAVES R DA SILVA",
     "abertura": "2016-12-19",
@@ -10186,6 +10222,34 @@
     ],
     "sancoes": []
   },
+  "28791264000120": {
+    "razao_social": "ALIC PARTICIPACOES E ENTRETENIMENTOS LTDA",
+    "abertura": "2017-10-04",
+    "situacao": "ATIVA",
+    "natureza_juridica": "Sociedade Empresaria Limitada",
+    "porte": "DEMAIS",
+    "mei": false,
+    "capital_social": 100000.0,
+    "cnae": "Atividades de produção cinematográfica, de vídeos e de programas de televisão não especificadas anteriormente",
+    "socios": [
+      {
+        "nome": "ANTONIO ISAIAS PAIVA DUARTE",
+        "qualificacao": "Sócio-Administrador",
+        "desde": "2017-10-04"
+      },
+      {
+        "nome": "CARLOS ARISTIDES ALMEIDA PEREIRA",
+        "qualificacao": "Sócio-Administrador",
+        "desde": "2017-10-04"
+      },
+      {
+        "nome": "JOSE ALEXANDRE DA SILVA FILHO",
+        "qualificacao": "Sócio-Administrador",
+        "desde": "2017-10-04"
+      }
+    ],
+    "sancoes": []
+  },
   "21939747000180": {
     "razao_social": "JONAS ESTICADO GRAVACOES & EDICOES MUSICAIS LTDA",
     "abertura": "2015-02-25",
@@ -10228,34 +10292,6 @@
         "nome": "WESLLYANNY BRUNNA KARENN DIAS COSTA",
         "qualificacao": "Sócio-Administrador",
         "desde": "2022-02-11"
-      }
-    ],
-    "sancoes": []
-  },
-  "28791264000120": {
-    "razao_social": "ALIC PARTICIPACOES E ENTRETENIMENTOS LTDA",
-    "abertura": "2017-10-04",
-    "situacao": "ATIVA",
-    "natureza_juridica": "Sociedade Empresaria Limitada",
-    "porte": "DEMAIS",
-    "mei": false,
-    "capital_social": 100000.0,
-    "cnae": "Atividades de produção cinematográfica, de vídeos e de programas de televisão não especificadas anteriormente",
-    "socios": [
-      {
-        "nome": "ANTONIO ISAIAS PAIVA DUARTE",
-        "qualificacao": "Sócio-Administrador",
-        "desde": "2017-10-04"
-      },
-      {
-        "nome": "CARLOS ARISTIDES ALMEIDA PEREIRA",
-        "qualificacao": "Sócio-Administrador",
-        "desde": "2017-10-04"
-      },
-      {
-        "nome": "JOSE ALEXANDRE DA SILVA FILHO",
-        "qualificacao": "Sócio-Administrador",
-        "desde": "2017-10-04"
       }
     ],
     "sancoes": []

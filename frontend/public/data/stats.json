@@ -1,5 +1,5 @@
 {
-  "ultima_atualizacao": "2026-12-28T20:39:59.421346+00:00",
+  "ultima_atualizacao": "2026-12-31T17:37:35.098460+00:00",
   "stats": {
     "maranhao_estado": {
       "total_gasto": 1732903479.21,
@@ -9,9 +9,9 @@
       "base_gasto": "empenhos_estado_ma"
     },
     "sao_luis": {
-      "total_gasto": 199227058.11,
-      "total_contratos": 668,
-      "total_alertas": 56,
+      "total_gasto": 202230058.11,
+      "total_contratos": 676,
+      "total_alertas": 57,
       "nivel_risco": "critico",
       "base_gasto": "contratos_pncp"
     },
@@ -30,10 +30,10 @@
       "base_gasto": "contratos_pncp"
     },
     "paco_lumiar": {
-      "total_gasto": 71220.0,
-      "total_contratos": 2,
+      "total_gasto": 2121220.0,
+      "total_contratos": 6,
       "total_alertas": 1,
-      "nivel_risco": "critico",
+      "nivel_risco": "baixo",
       "base_gasto": "contratos_pncp"
     },
     "pinheiro": {
